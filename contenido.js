@@ -163,3 +163,14 @@ const DEFAULT_CONTENT = {
         }
     }
 };
+
+/* ==========================================================================
+   MÚSICA DE FONDO
+   Canciones que suenan en orden (en bucle). Puedes subir tus propios .mp3
+   a la carpeta musica/ y ponerlos aquí, o dejar la lista vacía [] para quitarla.
+   ========================================================================== */
+const MUSICA = [
+    "musica/jingle-bells.mp3",
+    "musica/we-wish-you.mp3",
+    "musica/silent-night.mp3"
+];
