@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Árbol de Adviento 2026 | Del 5 al 24 de Diciembre</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel Decorative, Playfair Display & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Canvas Confetti para celebración -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        festive: ['Cinzel Decorative', 'serif'],
+                    },
+                    colors: {
+                        night: {
+                            950: '#060d18',
+                            900: '#0b172a',
+                            800: '#132440',
+                        },
+                        pine: {
+                            900: '#092418',
+                            800: '#0f3d28',
+                            700: '#165639',
+                            600: '#1e704b',
+                        },
+                        gold: {
+                            300: '#fde68a',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    },
+                    animation: {
+                        'pulse-gold': 'pulseGold 2.5s infinite',
+                        'float': 'float 4s ease-in-out infinite',
+                        'twinkle': 'twinkle 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        pulseGold: {
+                            '0%, 100%': { transform: 'scale(1)', boxShadow: '0 0 0 0 rgba(251, 191, 36, 0.7)' },
+                            '50%': { transform: 'scale(1.07)', boxShadow: '0 0 22px 6px rgba(251, 191, 36, 0.45)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-6px)' },
+                        },
+                        twinkle: {
+                            '0%, 100%': { opacity: '1', transform: 'scale(1)' },
+                            '50%': { opacity: '0.7', transform: 'scale(0.95)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Fondo invernal y nieve */
+        body {
+            background: radial-gradient(ellipse at top, #132847 0%, #091324 55%, #040912 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #f8fafc;
+        }
+
+        #snow-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Estilo de esferas navideñas 3D */
+        .ornament {
+            position: relative;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            user-select: none;
+        }
+
+        .ornament::before {
+            content: '';
+            position: absolute;
+            top: -7px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 7px;
+            background: linear-gradient(90deg, #b45309, #fcd34d, #b45309);
+            border-radius: 2px 2px 0 0;
+            z-index: 2;
+        }
+
+        .ornament::after {
+            content: '';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 6px;
+            border: 1.5px solid #fbbf24;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .ornament-shine {
+            background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.1) 28%, transparent 60%);
+        }
+
+        /* Esfera Bloqueada */
+        .ornament-locked {
+            background: radial-gradient(circle at 35% 35%, #334155, #1e293b 65%, #0f172a 100%);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            box-shadow: inset 0 -4px 10px rgba(0,0,0,0.6), 0 4px 10px rgba(0,0,0,0.4);
+        }
+
+        /* Esfera Disponible Hoy (Destacada) */
+        .ornament-today {
+            background: radial-gradient(circle at 35% 35%, #fde68a, #f59e0b 55%, #b45309 100%);
+            border: 2px solid #fef3c7;
+            color: #451a03;
+        }
+
+        /* Esfera Disponible (Días pasados sin abrir o abiertos) */
+        .ornament-unlocked-red {
+            background: radial-gradient(circle at 35% 35%, #f87171, #dc2626 58%, #7f1d1d 100%);
+            border: 1.5px solid rgba(254, 202, 202, 0.5);
+            box-shadow: inset 0 -5px 12px rgba(0,0,0,0.5), 0 6px 15px rgba(220, 38, 38, 0.35);
+        }
+
+        .ornament-unlocked-emerald {
+            background: radial-gradient(circle at 35% 35%, #34d399, #059669 58%, #064e3b 100%);
+            border: 1.5px solid rgba(167, 243, 208, 0.5);
+            box-shadow: inset 0 -5px 12px rgba(0,0,0,0.5), 0 6px 15px rgba(5, 150, 105, 0.35);
+        }
+
+        .ornament-unlocked-gold {
+            background: radial-gradient(circle at 35% 35%, #fcd34d, #d97706 60%, #78350f 100%);
+            border: 1.5px solid rgba(254, 243, 199, 0.6);
+            box-shadow: inset 0 -5px 12px rgba(0,0,0,0.5), 0 6px 15px rgba(217, 119, 6, 0.35);
+        }
+
+        /* Silueta de pino de fondo */
+        .tree-foliage-layer {
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+        }
+
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.6);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(251, 191, 36, 0.4);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(251, 191, 36, 0.7);
+        }
+    </style>
+</head>
+<body class="relative antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+    <!-- Lienzo de nieve -->
+    <canvas id="snow-canvas"></canvas>
+
+    <!-- Notificación Toast Flotante -->
+    <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2 pointer-events-none w-full max-w-md px-4"></div>
+
+    <!-- Barra Superior Discreta: Estado de Simulación y Botón Modo Editor -->
+    <header class="relative z-20 w-full max-w-6xl mx-auto px-4 pt-4 pb-2 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2 text-xs sm:text-sm text-slate-300 bg-slate-900/60 backdrop-blur-md border border-slate-700/50 px-3 py-1.5 rounded-full">
+            <span id="status-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="current-date-label">Cargando fecha...</span>
+        </div>
+
+        <div id="editor-controls" class="hidden items-center gap-2">
+            <button onclick="openHelpModal()" title="Instrucciones y Despliegue" class="p-2.5 rounded-full bg-slate-900/70 hover:bg-slate-800 text-slate-300 hover:text-amber-300 border border-slate-700/60 backdrop-blur-md transition shadow-lg">
+                <i data-lucide="help-circle" class="w-4 h-4"></i>
+            </button>
+            <button id="toggle-editor-btn" onclick="toggleEditorDrawer()" class="flex items-center gap-2 px-3.5 py-2 rounded-full bg-slate-900/80 hover:bg-amber-500/20 text-amber-300 border border-amber-500/40 backdrop-blur-md transition shadow-lg text-xs sm:text-sm font-medium">
+                <i data-lucide="settings-2" class="w-4 h-4"></i>
+                <span>Modo Editor</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Contenedor Principal -->
+    <main class="relative z-10 max-w-5xl mx-auto px-4 pb-16 pt-2 flex flex-col items-center">
+        
+        <!-- Encabezado Festivo -->
+        <div class="text-center max-w-2xl mx-auto mb-6">
+            <p class="text-amber-400/90 uppercase tracking-[0.25em] text-xs font-semibold mb-1.5">Cuenta Regresiva Navideña</p>
+            <h1 id="calendar-main-title" class="font-festive text-3xl sm:text-5xl text-transparent bg-clip-text bg-gradient-to-b from-amber-100 via-amber-300 to-amber-500 drop-shadow-[0_2px_12px_rgba(251,191,36,0.3)] leading-tight">
+                Árbol de Adviento 2026
+            </h1>
+            <p id="calendar-subtitle" class="text-slate-300/90 text-sm sm:text-base mt-2 font-light">
+                20 días de sorpresas especiales del 5 al 24 de diciembre. Haz clic en una esfera disponible para descubrir tu regalo del día.
+            </p>
+        </div>
+
+        <!-- Panel de Temporizador en Tiempo Real -->
+        <section id="countdown-card" class="w-full max-w-xl bg-slate-900/65 backdrop-blur-md border border-amber-500/30 rounded-2xl p-4 sm:p-5 mb-8 shadow-[0_10px_35px_rgba(0,0,0,0.45)] text-center transition-all">
+            <div class="flex items-center justify-center gap-2 text-amber-300 text-xs sm:text-sm font-medium mb-3">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                <span id="countdown-title">Falta para iniciar el Árbol de Adviento (5 de Dic):</span>
+            </div>
+            
+            <div id="countdown-digits" class="grid grid-cols-4 gap-2 sm:gap-4 max-w-md mx-auto">
+                <div class="bg-slate-950/70 border border-slate-800 rounded-xl py-2.5 px-2">
+                    <span id="cd-days" class="block text-2xl sm:text-3xl font-bold text-white tabular-nums">00</span>
+                    <span class="text-[10px] sm:text-xs uppercase tracking-wider text-slate-400">Días</span>
+                </div>
+                <div class="bg-slate-950/70 border border-slate-800 rounded-xl py-2.5 px-2">
+                    <span id="cd-hours" class="block text-2xl sm:text-3xl font-bold text-amber-300 tabular-nums">00</span>
+                    <span class="text-[10px] sm:text-xs uppercase tracking-wider text-slate-400">Horas</span>
+                </div>
+                <div class="bg-slate-950/70 border border-slate-800 rounded-xl py-2.5 px-2">
+                    <span id="cd-minutes" class="block text-2xl sm:text-3xl font-bold text-amber-300 tabular-nums">00</span>
+                    <span class="text-[10px] sm:text-xs uppercase tracking-wider text-slate-400">Min</span>
+                </div>
+                <div class="bg-slate-950/70 border border-slate-800 rounded-xl py-2.5 px-2">
+                    <span id="cd-seconds" class="block text-2xl sm:text-3xl font-bold text-amber-400 tabular-nums">00</span>
+                    <span class="text-[10px] sm:text-xs uppercase tracking-wider text-slate-400">Seg</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Leyenda de Estados -->
+        <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs text-slate-300 mb-6 bg-slate-900/40 px-4 py-2 rounded-full border border-slate-800/80">
+            <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-full bg-slate-700 border border-slate-500 inline-block"></span>
+                <span>Bloqueado</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-full bg-amber-400 shadow-[0_0_8px_#fbbf24] inline-block"></span>
+                <span>Disponible Hoy</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span>
+                <span>Desbloqueado / Abierto</span>
+            </div>
+        </div>
+
+        <!-- ÁRBOL DE NAVIDAD INTERACTIVO (20 Esferas: Días 5 al 24) -->
+        <div class="relative w-full max-w-2xl mx-auto flex flex-col items-center pt-4 pb-6 select-none">
+            
+            <!-- Estrella en la Punta -->
+            <div class="relative z-20 mb-3 animate-float cursor-pointer group" onclick="showStarMessage()" title="Estrella de Belén - Navidad 2026">
+                <div class="absolute inset-0 bg-amber-400/40 blur-xl rounded-full scale-150 group-hover:scale-175 transition"></div>
+                <svg class="w-16 h-16 sm:w-20 sm:h-20 text-amber-300 drop-shadow-[0_0_15px_rgba(251,191,36,0.9)]" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 1.5l2.95 6.26 6.85.88-5.02 4.74 1.28 6.81L12 16.88l-6.06 3.31 1.28-6.81-5.02-4.74 6.85-.88L12 1.5z"/>
+                </svg>
+            </div>
+
+            <!-- Estructura Visual del Follaje del Pino (Capas de fondo decorativas) -->
+            <div class="relative w-full flex flex-col items-center">
+                <!-- Capas triangulares verdes con degradado -->
+                <div class="absolute inset-x-0 top-2 bottom-4 flex flex-col items-center pointer-events-none -z-10 opacity-90">
+                    <div class="w-[46%] sm:w-[40%] h-28 bg-gradient-to-b from-pine-600 to-pine-800 tree-foliage-layer shadow-2xl"></div>
+                    <div class="w-[64%] sm:w-[56%] h-32 -mt-14 bg-gradient-to-b from-pine-700 to-pine-900 tree-foliage-layer shadow-2xl"></div>
+                    <div class="w-[82%] sm:w-[74%] h-36 -mt-16 bg-gradient-to-b from-pine-700 to-pine-900 tree-foliage-layer shadow-2xl"></div>
+                    <div class="w-[98%] sm:w-[90%] h-40 -mt-16 bg-gradient-to-b from-pine-800 to-pine-950 tree-foliage-layer shadow-2xl border-b-4 border-pine-700/40"></div>
+                </div>
+
+                <!-- Contenedor de Filas Piramidales de Esferas (1 + 2 + 3 + 4 + 5 + 5 = 20 esferas) -->
+                <div id="tree-grid" class="w-full flex flex-col items-center gap-5 sm:gap-6 py-4 px-2 z-10">
+                    <!-- Se renderiza dinámicamente vía JS -->
+                </div>
+            </div>
+
+            <!-- Tronco del Árbol y Regalos en la Base -->
+            <div class="relative z-10 flex flex-col items-center -mt-2">
+                <div class="w-16 sm:w-20 h-14 sm:h-16 bg-gradient-to-r from-amber-950 via-amber-900 to-amber-950 rounded-b-lg border-x border-b border-amber-800/50 shadow-[0_10px_25px_rgba(0,0,0,0.8)]"></div>
+                <!-- Base nevada -->
+                <div class="w-48 sm:w-64 h-4 bg-gradient-to-r from-transparent via-slate-200/80 to-transparent rounded-full blur-[1px] -mt-1"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- =====================================================================
+         MODAL 1: VISUALIZACIÓN DE SORPRESA DEL DÍA
+    ====================================================================== -->
+    <div id="day-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md transition-opacity">
+        <div class="relative w-full max-w-lg bg-gradient-to-b from-slate-900 to-slate-950 border border-amber-500/40 rounded-3xl shadow-[0_20px_60px_rgba(0,0,0,0.85)] overflow-hidden transform transition-all scale-100">
+            
+            <!-- Decoración superior dorada -->
+            <div class="h-2 w-full bg-gradient-to-r from-red-600 via-amber-400 to-emerald-600"></div>
+
+            <!-- Botón Cerrar -->
+            <button onclick="closeDayModal()" class="absolute top-4 right-4 p-2 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white transition z-10">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="p-6 sm:p-8 max-h-[85vh] overflow-y-auto">
+                <!-- Etiqueta de Fecha -->
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-semibold mb-3">
+                    <i data-lucide="calendar-heart" class="w-3.5 h-3.5"></i>
+                    <span id="modal-day-badge">5 de Diciembre, 2026</span>
+                </div>
+
+                <!-- Título del Día -->
+                <h2 id="modal-day-title" class="font-serif text-2xl sm:text-3xl font-bold text-white mb-4 leading-snug">
+                    Título de la Sorpresa
+                </h2>
+
+                <!-- Imagen / GIF Opcional -->
+                <div id="modal-media-container" class="hidden mb-5 rounded-2xl overflow-hidden border border-slate-700/70 bg-slate-950 shadow-inner">
+                    <img id="modal-day-image" src="" alt="Sorpresa navideña" class="w-full max-h-64 object-cover" onerror="this.parentElement.classList.add('hidden')">
+                </div>
+
+                <!-- Mensaje / Carta -->
+                <div class="bg-slate-800/40 border border-slate-700/50 rounded-2xl p-4 sm:p-5 mb-6">
+                    <p id="modal-day-message" class="text-slate-200 text-sm sm:text-base leading-relaxed whitespace-pre-line font-normal">
+                        Mensaje personalizado...
+                    </p>
+                </div>
+
+                <!-- Botón de Acción / Enlace Externo Opcional -->
+                <div id="modal-action-container" class="hidden mb-4">
+                    <a id="modal-day-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-sm sm:text-base shadow-[0_4px_20px_rgba(245,158,11,0.4)] transition transform active:scale-[0.99]">
+                        <i data-lucide="gift" class="w-5 h-5"></i>
+                        <span id="modal-day-link-text">Abrir Sorpresa Especial</span>
+                        <i data-lucide="external-link" class="w-4 h-4 opacity-75"></i>
+                    </a>
+                </div>
+
+                <!-- Pie del Modal -->
+                <div class="flex items-center justify-between pt-2 border-t border-slate-800/80 text-xs text-slate-400">
+                    <button id="edit-day-btn" onclick="editCurrentModalDay()" class="hidden flex items-center gap-1.5 text-amber-400/80 hover:text-amber-300 transition">
+                        <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                        <span>Editar este día</span>
+                    </button>
+                    <button onclick="closeDayModal()" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium transition">
+                        Cerrar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         PANEL LATERAL (DRAWER): MODO EDITOR Y SIMULACIÓN DE FECHA
+    ====================================================================== -->
+    <div id="editor-drawer" class="fixed inset-y-0 right-0 z-50 w-full max-w-md bg-slate-900 border-l border-amber-500/30 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        
+        <!-- Cabecera del Editor -->
+        <div class="p-4 sm:p-5 border-b border-slate-800 flex items-center justify-between bg-slate-950/60">
+            <div class="flex items-center gap-2.5">
+                <div class="p-2 rounded-xl bg-amber-500/20 text-amber-400">
+                    <i data-lucide="wand-2" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-white text-base">Editor del Árbol</h3>
+                    <p class="text-xs text-slate-400">Personaliza días y simula fechas</p>
+                </div>
+            </div>
+            <button onclick="toggleEditorDrawer()" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Contenido Scrolleable del Editor -->
+        <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-6">
+            
+            <!-- SECCIÓN 1: Simulador de Fecha (Vista Previa) -->
+            <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4">
+                <label class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-400 mb-2">
+                    <i data-lucide="clock" class="w-4 h-4"></i>
+                    <span>Simular Fecha y Hora (Vista Previa)</span>
+                </label>
+                <p class="text-xs text-slate-400 mb-3">
+                    Prueba cómo verán el árbol tus invitados en distintas fechas de diciembre 2026:
+                </p>
+                <select id="date-simulator-select" onchange="handleSimulationChange(this.value)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400">
+                    <option value="REAL">🕒 Tiempo Real del Sistema (Automático)</option>
+                    <option value="2026-12-04T20:00:00">📅 4 de Dic 2026 - 8:00 PM (Antes de iniciar)</option>
+                    <option value="2026-12-05T09:00:00">🎄 5 de Dic 2026 - Día 1 disponible</option>
+                    <option value="2026-12-12T12:00:00">✨ 12 de Dic 2026 - Mitad del calendario</option>
+                    <option value="2026-12-20T18:00:00">🎁 20 de Dic 2026 - Recta final</option>
+                    <option value="2026-12-24T21:00:00">🌟 24 de Dic 2026 - Nochebuena (Todo abierto)</option>
+                </select>
+            </div>
+
+            <!-- SECCIÓN 2: Personalización General del Título -->
+            <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4 space-y-3">
+                <span class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-400">
+                    <i data-lucide="type" class="w-4 h-4"></i>
+                    <span>Encabezado del Calendario</span>
+                </span>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">Título Principal</label>
+                    <input type="text" id="edit-main-title" oninput="updateHeaderMetadata()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-400" placeholder="Árbol de Adviento 2026">
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">Subtítulo / Dedicatoria</label>
+                    <input type="text" id="edit-main-subtitle" oninput="updateHeaderMetadata()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-400" placeholder="Para alguien muy especial...">
+                </div>
+            </div>
+
+            <!-- SECCIÓN 3: Editor por Día (5 al 24) -->
+            <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4 space-y-4">
+                <div class="flex items-center justify-between">
+                    <span class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-400">
+                        <i data-lucide="gift" class="w-4 h-4"></i>
+                        <span>Editar Sorpresa del Día</span>
+                    </span>
+                    <button onclick="previewEditedDay()" class="text-xs bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 px-2.5 py-1 rounded-lg border border-amber-500/30 transition">
+                        Probar Vista
+                    </button>
+                </div>
+
+                <!-- Selector de Día -->
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">Selecciona el día de Diciembre (5 al 24)</label>
+                    <select id="editor-day-select" onchange="loadDayIntoEditor(parseInt(this.value))" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white font-medium focus:outline-none focus:border-amber-400">
+                        <!-- Opciones generadas por JS -->
+                    </select>
+                </div>
+
+                <!-- Título del Día -->
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">Título de la sorpresa *</label>
+                    <input type="text" id="editor-title" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-400" placeholder="Ej. Vale por un chocolate caliente">
+                </div>
+
+                <!-- Mensaje -->
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">Mensaje o carta personalizada *</label>
+                    <textarea id="editor-message" rows="4" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-400" placeholder="Escribe aquí tu mensaje navideño..."></textarea>
+                </div>
+
+                <!-- URL de Imagen o GIF -->
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">URL de Imagen o GIF (Opcional)</label>
+                    <input type="url" id="editor-image" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-400" placeholder="https://ejemplo.com/imagen.gif">
+                </div>
+
+                <!-- Enlace Externo -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">Enlace sorpresa (Opcional)</label>
+                        <input type="url" id="editor-link" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-400" placeholder="https://open.spotify.com/...">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">Texto del botón</label>
+                        <input type="text" id="editor-link-text" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-400" placeholder="Escuchar canción">
+                    </div>
+                </div>
+
+                <button onclick="saveCurrentEditorDay()" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow-lg transition flex items-center justify-center gap-2">
+                    <i data-lucide="save" class="w-4 h-4"></i>
+                    <span>Guardar Cambios de este Día</span>
+                </button>
+            </div>
+
+            <!-- SECCIÓN 4: Compartir, Exportar e Importar (Para despliegue estático) -->
+            <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4 space-y-3">
+                <span class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-sky-400">
+                    <i data-lucide="share-2" class="w-4 h-4"></i>
+                    <span>Compartir y Respaldar Configuración</span>
+                </span>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                    Tus cambios se guardan automáticamente en este navegador. Para enviar tu árbol personalizado a otra persona o subirlo a la web:
+                </p>
+
+                <button onclick="generateShareableLink()" class="w-full py-2.5 px-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-xs font-semibold transition flex items-center justify-center gap-2">
+                    <i data-lucide="link" class="w-4 h-4"></i>
+                    <span>Copiar Enlace Compartible con Cambios</span>
+                </button>
+
+                <div class="grid grid-cols-2 gap-2">
+                    <button onclick="exportConfigJSON()" class="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium transition flex items-center justify-center gap-1.5">
+                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                        <span>Exportar JSON</span>
+                    </button>
+                    <label class="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium transition flex items-center justify-center gap-1.5 cursor-pointer">
+                        <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                        <span>Importar JSON</span>
+                        <input type="file" accept=".json" onchange="importConfigJSON(event)" class="hidden">
+                    </label>
+                </div>
+
+                <button onclick="copySourceCodeSnippet()" class="w-full py-2 px-3 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 text-xs font-medium transition flex items-center justify-center gap-1.5">
+                    <i data-lucide="code" class="w-3.5 h-3.5"></i>
+                    <span>Copiar objeto DEFAULT_CONTENT para HTML</span>
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 2: AYUDA E INSTRUCCIONES DE DESPLIEGUE
+    ====================================================================== -->
+    <div id="help-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+        <div class="relative w-full max-w-lg bg-slate-900 border border-slate-700 rounded-3xl p-6 sm:p-7 shadow-2xl">
+            <button onclick="closeHelpModal()" class="absolute top-4 right-4 p-2 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <h3 class="font-serif text-2xl font-bold text-amber-300 mb-3">¿Cómo funciona este Árbol?</h3>
+            <div class="space-y-3 text-sm text-slate-300 leading-relaxed max-h-[70vh] overflow-y-auto pr-1">
+                <p>
+                    <strong class="text-white">1. Desbloqueo automático por día:</strong> El árbol cubre del <span class="text-amber-300">5 al 24 de diciembre de 2026</span>. Cada esfera se desbloquea automáticamente a las 00:00 hrs del día correspondiente.
+                </p>
+                <p>
+                    <strong class="text-white">2. Editar contenido en vivo:</strong> Haz clic en el botón superior <span class="text-amber-300">"Modo Editor"</span> para modificar mensajes, imágenes o enlaces de cualquier día, incluso cuando la página ya esté publicada.
+                </p>
+                <p>
+                    <strong class="text-white">3. Compartir tus ediciones:</strong> Como esta app es 100% estática (sin base de datos externa), tienes 3 formas de compartir lo que edites:
+                </p>
+                <ul class="list-disc pl-5 space-y-1.5 text-slate-300">
+                    <li><strong class="text-amber-200">Enlace Compartible:</strong> Genera una URL que lleva tus mensajes codificados en el enlace. ¡Solo envíala por WhatsApp!</li>
+                    <li><strong class="text-amber-200">Exportar / Importar JSON:</strong> Guarda un respaldo de tus textos y cárgalo en cualquier otro dispositivo.</li>
+                    <li><strong class="text-amber-200">Subir a GitHub Pages / Netlify / Vercel:</strong> Usa el botón <em>"Copiar objeto DEFAULT_CONTENT"</em> en el editor y pégalo en el código de este archivo para que todos vean tus cambios por defecto.</li>
+                </ul>
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-800 flex justify-end">
+                <button onclick="closeHelpModal()" class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm">
+                    ¡Entendido!
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="contenido.js"></script>
+    <script>
+        /* =========================================================================
+           2. ESTADO GLOBAL DE LA APLICACIÓN
+        ========================================================================= */
+        const STORAGE_KEY = 'advent_tree_2026_data_v1';
+        const OPENED_KEY = 'advent_tree_2026_opened_v1';
+
+        // Estructura piramidal de los 20 días (del 5 al 24)
+        const TREE_ROWS = [
+            [5],
+            [6, 7],
+            [8, 9, 10],
+            [11, 12, 13, 14],
+            [15, 16, 17, 18, 19],
+            [20, 21, 22, 23, 24]
+        ];
+
+        let appData = JSON.parse(JSON.stringify(DEFAULT_CONTENT));
+        let openedDays = [];
+        let simulatedDateStr = "REAL"; // "REAL" o ISO string
+        let currentModalDay = null;
+        // El Modo Editor solo aparece si abres la página con ?editor al final de la URL
+        const EDITOR_MODE = new URLSearchParams(window.location.search).has('editor');
+
+        /* =========================================================================
+           3. INICIALIZACIÓN Y CARGA DE DATOS (URL Hash -> LocalStorage -> Default)
+        ========================================================================= */
+        function initApp() {
+            // 1. Cargar días abiertos previamente
+            try {
+                const savedOpened = localStorage.getItem(OPENED_KEY);
+                if (savedOpened) openedDays = JSON.parse(savedOpened);
+            } catch (e) { console.warn("Error leyendo días abiertos", e); }
+
+            // 2. Verificar si viene configuración compartida en el Hash de la URL (#data=...)
+            const hashLoaded = loadFromUrlHash();
+
+            // 3. Solo en modo editor: cargar borradores guardados en este navegador
+            //    (los visitantes siempre ven lo que está en contenido.js)
+            if (EDITOR_MODE) {
+                const ctrls = document.getElementById('editor-controls');
+                ctrls.classList.remove('hidden'); ctrls.classList.add('flex');
+                document.getElementById('edit-day-btn').classList.remove('hidden');
+            }
+            if (!hashLoaded && EDITOR_MODE) {
+                try {
+                    const savedData = localStorage.getItem(STORAGE_KEY);
+                    if (savedData) {
+                        const parsed = JSON.parse(savedData);
+                        appData = mergeWithDefault(parsed);
+                    }
+                } catch (e) { console.warn("Error leyendo configuración guardada", e); }
+            }
+
+            // Inicializar interfaz
+            applyHeaderMetadata();
+            populateEditorDaySelector();
+            loadDayIntoEditor(5);
+            renderTree();
+            updateClockAndCountdown();
+            lucide.createIcons();
+
+            // Actualizar reloj cada segundo
+            setInterval(updateClockAndCountdown, 1000);
+
+            // Iniciar animación de nieve
+            initSnowEffect();
+        }
+
+        function mergeWithDefault(custom) {
+            const merged = JSON.parse(JSON.stringify(DEFAULT_CONTENT));
+            if (custom.meta) {
+                if (custom.meta.title) merged.meta.title = custom.meta.title;
+                if (custom.meta.subtitle) merged.meta.subtitle = custom.meta.subtitle;
+            }
+            if (custom.days) {
+                for (let d = 5; d <= 24; d++) {
+                    if (custom.days[d]) {
+                        merged.days[d] = { ...merged.days[d], ...custom.days[d] };
+                    }
+                }
+            }
+            return merged;
+        }
+
+        function saveToLocalStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+            } catch (e) {
+                showToast("No se pudo guardar en almacenamiento local.", "error");
+            }
+        }
+
+        /* =========================================================================
+           4. LÓGICA DE FECHA ACTUAL / SIMULADA Y TEMPORIZADOR
+        ========================================================================= */
+        function getEffectiveNow() {
+            if (simulatedDateStr !== "REAL") {
+                return new Date(simulatedDateStr);
+            }
+            return new Date();
+        }
+
+        function getDayUnlockDate(dayNum) {
+            // Diciembre es mes 11 en JavaScript (0-indexed)
+            return new Date(2026, 11, dayNum, 0, 0, 0, 0);
+        }
+
+        function isDayUnlocked(dayNum) {
+            const now = getEffectiveNow();
+            const unlockTime = getDayUnlockDate(dayNum);
+            return now >= unlockTime;
+        }
+
+        function isDayToday(dayNum) {
+            const now = getEffectiveNow();
+            return now.getFullYear() === 2026 && now.getMonth() === 11 && now.getDate() === dayNum;
+        }
+
+        function updateClockAndCountdown() {
+            const now = getEffectiveNow();
+            const startOfCalendar = getDayUnlockDate(5); // 5 de dic 2026 00:00:00
+            const endOfCalendar = new Date(2026, 11, 25, 0, 0, 0, 0);
+
+            // Actualizar etiqueta superior de fecha
+            const dateLabel = document.getElementById('current-date-label');
+            const statusDot = document.getElementById('status-dot');
+            const options = { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' };
+            
+            if (simulatedDateStr !== "REAL") {
+                dateLabel.textContent = `Simulando: ${now.toLocaleDateString('es-MX', options)}`;
+                statusDot.className = "w-2 h-2 rounded-full bg-amber-400 animate-ping";
+            } else {
+                dateLabel.textContent = now.toLocaleDateString('es-MX', options);
+                statusDot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-pulse";
+            }
+
+            // Determinar objetivo de la cuenta regresiva
+            let targetDate = null;
+            let countdownTitle = "";
+
+            if (now < startOfCalendar) {
+                targetDate = startOfCalendar;
+                countdownTitle = "Falta para iniciar el Árbol de Adviento (5 de Dic):";
+            } else if (now < endOfCalendar) {
+                // Buscar el siguiente día bloqueado
+                const currentDay = now.getDate();
+                if (currentDay < 24) {
+                    const nextDay = currentDay + 1;
+                    targetDate = getDayUnlockDate(nextDay);
+                    countdownTitle = `Siguiente esfera (Día ${nextDay} de Dic) se abre en:`;
+                } else {
+                    countdownTitle = "🎄 ¡Todas las esferas del árbol están desbloqueadas!";
+                }
+            } else {
+                countdownTitle = "✨ ¡Feliz Navidad 2026! Todas las sorpresas están abiertas.";
+            }
+
+            document.getElementById('countdown-title').textContent = countdownTitle;
+
+            if (targetDate) {
+                const diff = Math.max(0, targetDate - now);
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const minutes = Math.floor((diff / 1000 / 60) % 60);
+                const seconds = Math.floor((diff / 1000) % 60);
+
+                document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+                document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+                document.getElementById('countdown-digits').classList.remove('hidden');
+            } else {
+                document.getElementById('countdown-digits').classList.add('hidden');
+            }
+
+            // Re-renderizar árbol si cambió el estado de desbloqueo de algún día
+            checkAndRefreshTreeState();
+        }
+
+        let lastUnlockedCount = -1;
+        function checkAndRefreshTreeState() {
+            let unlockedCount = 0;
+            for (let d = 5; d <= 24; d++) {
+                if (isDayUnlocked(d)) unlockedCount++;
+            }
+            if (unlockedCount !== lastUnlockedCount) {
+                lastUnlockedCount = unlockedCount;
+                renderTree();
+            }
+        }
+
+        /* =========================================================================
+           5. RENDERIZADO DEL ÁRBOL Y ESFERAS INTERACTIVAS
+        ========================================================================= */
+        function renderTree() {
+            const container = document.getElementById('tree-grid');
+            container.innerHTML = '';
+
+            const colorVariants = ['ornament-unlocked-red', 'ornament-unlocked-emerald', 'ornament-unlocked-gold'];
+
+            TREE_ROWS.forEach((rowDays, rowIndex) => {
+                const rowEl = document.createElement('div');
+                rowEl.className = 'flex items-center justify-center gap-3 sm:gap-5 md:gap-6 w-full';
+
+                rowDays.forEach((dayNum, idx) => {
+                    const unlocked = isDayUnlocked(dayNum);
+                    const today = isDayToday(dayNum);
+                    const isOpened = openedDays.includes(dayNum);
+
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.setAttribute('aria-label', `Día ${dayNum} de diciembre`);
+
+                    // Clases base de esfera
+                    let stateClasses = '';
+                    let innerBadge = '';
+
+                    if (!unlocked) {
+                        stateClasses = 'ornament-locked text-slate-400 hover:scale-105 cursor-pointer';
+                        innerBadge = `<i data-lucide="lock" class="w-3 h-3 text-slate-400/80 mt-0.5"></i>`;
+                    } else if (today) {
+                        stateClasses = 'ornament-today animate-pulse-gold cursor-pointer font-extrabold';
+                        innerBadge = `<span class="text-[9px] uppercase tracking-tighter font-bold text-amber-950 leading-none">¡Hoy!</span>`;
+                    } else {
+                        const variant = colorVariants[(dayNum + rowIndex) % colorVariants.length];
+                        stateClasses = `${variant} text-white hover:scale-110 cursor-pointer`;
+                        if (isOpened) {
+                            innerBadge = `<i data-lucide="check" class="w-3 h-3 text-amber-200 mt-0.5"></i>`;
+                        } else {
+                            innerBadge = `<span class="w-1.5 h-1.5 rounded-full bg-amber-300 mt-1 animate-ping"></span>`;
+                        }
+                    }
+
+                    btn.className = `ornament ${stateClasses} w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-full flex flex-col items-center justify-center shadow-lg focus:outline-none focus:ring-2 focus:ring-amber-300`;
+
+                    btn.innerHTML = `
+                        <div class="ornament-shine absolute inset-0 rounded-full pointer-events-none"></div>
+                        <span class="font-serif text-base sm:text-lg md:text-xl font-bold leading-none drop-shadow">${dayNum}</span>
+                        ${innerBadge}
+                    `;
+
+                    btn.onclick = () => handleOrnamentClick(dayNum);
+                    rowEl.appendChild(btn);
+                });
+
+                container.appendChild(rowEl);
+            });
+
+            lucide.createIcons();
+        }
+
+        function handleOrnamentClick(dayNum) {
+            if (!isDayUnlocked(dayNum)) {
+                const now = getEffectiveNow();
+                const unlockDate = getDayUnlockDate(dayNum);
+                const diffMs = unlockDate - now;
+
+                const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diffMs / (1000 * 60 * 60)) % 24);
+                const minutes = Math.floor((diffMs / 1000 / 60) % 60);
+
+                let timeStr = '';
+                if (days > 0) timeStr += `${days} día${days > 1 ? 's' : ''}, `;
+                if (hours > 0 || days > 0) timeStr += `${hours} hora${hours !== 1 ? 's' : ''} y `;
+                timeStr += `${minutes} minuto${minutes !== 1 ? 's' : ''}`;
+
+                showToast(`🔒 La esfera del ${dayNum} de diciembre aún está cerrada. Se abrirá en ${timeStr}.`, 'locked');
+                return;
+            }
+
+            // Marcar como abierta
+            if (!openedDays.includes(dayNum)) {
+                openedDays.push(dayNum);
+                localStorage.setItem(OPENED_KEY, JSON.stringify(openedDays));
+                renderTree();
+            }
+
+            openDayModal(dayNum);
+        }
+
+        function showStarMessage() {
+            showToast("✨ La estrella guía nuestro camino hacia la Navidad 2026.", "info");
+        }
+
+        /* =========================================================================
+           6. MODAL DE SORPRESA DEL DÍA
+        ========================================================================= */
+        function openDayModal(dayNum) {
+            currentModalDay = dayNum;
+            const dayInfo = appData.days[dayNum] || {
+                title: `Sorpresa del ${dayNum} de Diciembre`,
+                message: "¡Feliz Adviento! Aún puedes personalizar este mensaje en el Modo Editor.",
+                image: "",
+                link: "",
+                linkText: ""
+            };
+
+            document.getElementById('modal-day-badge').textContent = `${dayNum} de Diciembre, 2026`;
+            document.getElementById('modal-day-title').textContent = dayInfo.title;
+            document.getElementById('modal-day-message').textContent = dayInfo.message;
+
+            // Imagen / GIF opcional
+            const mediaContainer = document.getElementById('modal-media-container');
+            const imgEl = document.getElementById('modal-day-image');
+            if (dayInfo.image && dayInfo.image.trim() !== '') {
+                imgEl.src = dayInfo.image.trim();
+                mediaContainer.classList.remove('hidden');
+            } else {
+                imgEl.src = '';
+                mediaContainer.classList.add('hidden');
+            }
+
+            // Enlace opcional
+            const actionContainer = document.getElementById('modal-action-container');
+            const linkEl = document.getElementById('modal-day-link');
+            const linkTextEl = document.getElementById('modal-day-link-text');
+            if (dayInfo.link && dayInfo.link.trim() !== '') {
+                linkEl.href = dayInfo.link.trim();
+                linkTextEl.textContent = (dayInfo.linkText && dayInfo.linkText.trim() !== '') 
+                    ? dayInfo.linkText.trim() 
+                    : 'Abrir Sorpresa Especial';
+                actionContainer.classList.remove('hidden');
+            } else {
+                actionContainer.classList.add('hidden');
+            }
+
+            const modal = document.getElementById('day-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+
+            // Lanzar confeti festivo
+            triggerFestiveConfetti();
+        }
+
+        function closeDayModal() {
+            const modal = document.getElementById('day-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            currentModalDay = null;
+        }
+
+        function editCurrentModalDay() {
+            const dayToEdit = currentModalDay;
+            closeDayModal();
+            if (dayToEdit) {
+                document.getElementById('editor-day-select').value = dayToEdit;
+                loadDayIntoEditor(dayToEdit);
+                openEditorDrawer();
+            }
+        }
+
+        function triggerFestiveConfetti() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 65,
+                    spread: 70,
+                    origin: { y: 0.6 },
+                    colors: ['#fbbf24', '#ef4444', '#10b981', '#ffffff']
+                });
+            }
+        }
+
+        /* =========================================================================
+           7. MODO EDITOR Y SIMULADOR DE FECHAS
+        ========================================================================= */
+        function toggleEditorDrawer() {
+            const drawer = document.getElementById('editor-drawer');
+            const isClosed = drawer.classList.contains('translate-x-full');
+            if (isClosed) {
+                openEditorDrawer();
+            } else {
+                drawer.classList.add('translate-x-full');
+            }
+        }
+
+        function openEditorDrawer() {
+            document.getElementById('edit-main-title').value = appData.meta.title;
+            document.getElementById('edit-main-subtitle').value = appData.meta.subtitle;
+            document.getElementById('editor-drawer').classList.remove('translate-x-full');
+        }
+
+        function handleSimulationChange(val) {
+            simulatedDateStr = val;
+            lastUnlockedCount = -1; // Forzar actualización visual del árbol
+            updateClockAndCountdown();
+            showToast(val === "REAL" ? "🕒 Volviste a la fecha real del sistema." : "📅 Fecha simulada actualizada.", "info");
+        }
+
+        function applyHeaderMetadata() {
+            document.getElementById('calendar-main-title').textContent = appData.meta.title;
+            document.getElementById('calendar-subtitle').textContent = appData.meta.subtitle;
+        }
+
+        function updateHeaderMetadata() {
+            appData.meta.title = document.getElementById('edit-main-title').value || "Árbol de Adviento 2026";
+            appData.meta.subtitle = document.getElementById('edit-main-subtitle').value || "";
+            applyHeaderMetadata();
+            saveToLocalStorage();
+        }
+
+        function populateEditorDaySelector() {
+            const select = document.getElementById('editor-day-select');
+            select.innerHTML = '';
+            for (let d = 5; d <= 24; d++) {
+                const opt = document.createElement('option');
+                opt.value = d;
+                opt.textContent = `Día ${d} de Diciembre — ${appData.days[d]?.title || 'Sin título'}`;
+                select.appendChild(opt);
+            }
+        }
+
+        function loadDayIntoEditor(dayNum) {
+            const data = appData.days[dayNum] || { title: '', message: '', image: '', link: '', linkText: '' };
+            document.getElementById('editor-title').value = data.title || '';
+            document.getElementById('editor-message').value = data.message || '';
+            document.getElementById('editor-image').value = data.image || '';
+            document.getElementById('editor-link').value = data.link || '';
+            document.getElementById('editor-link-text').value = data.linkText || '';
+        }
+
+        function saveCurrentEditorDay() {
+            const dayNum = parseInt(document.getElementById('editor-day-select').value);
+            const title = document.getElementById('editor-title').value.trim();
+            const message = document.getElementById('editor-message').value.trim();
+            const image = document.getElementById('editor-image').value.trim();
+            const link = document.getElementById('editor-link').value.trim();
+            const linkText = document.getElementById('editor-link-text').value.trim();
+
+            if (!title || !message) {
+                showToast("⚠️ Por favor completa al menos el título y el mensaje.", "error");
+                return;
+            }
+
+            appData.days[dayNum] = { title, message, image, link, linkText };
+            saveToLocalStorage();
+            populateEditorDaySelector();
+            document.getElementById('editor-day-select').value = dayNum;
+
+            showToast(`✅ ¡Sorpresa del ${dayNum} de diciembre guardada!`, "success");
+        }
+
+        function previewEditedDay() {
+            saveCurrentEditorDay();
+            const dayNum = parseInt(document.getElementById('editor-day-select').value);
+            openDayModal(dayNum);
+        }
+
+        /* =========================================================================
+           8. EXPORTAR / IMPORTAR JSON Y ENLACE COMPARTIBLE EN HASH
+        ========================================================================= */
+        function exportConfigJSON() {
+            const dataStr = JSON.stringify(appData, null, 2);
+            const blob = new Blob([dataStr], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `arbol-adviento-2026-config.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast("📥 Configuración descargada en JSON.", "success");
+        }
+
+        function importConfigJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    appData = mergeWithDefault(imported);
+                    saveToLocalStorage();
+                    applyHeaderMetadata();
+                    populateEditorDaySelector();
+                    loadDayIntoEditor(parseInt(document.getElementById('editor-day-select').value));
+                    renderTree();
+                    showToast("🎉 ¡Configuración importada correctamente!", "success");
+                } catch (err) {
+                    showToast("❌ El archivo JSON no es válido.", "error");
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        function generateShareableLink() {
+            try {
+                // Codificar UTF-8 a Base64 de forma segura
+                const jsonStr = JSON.stringify(appData);
+                const base64 = btoa(unescape(encodeURIComponent(jsonStr)));
+                const shareUrl = `${window.location.origin}${window.location.pathname}#adviento=${base64}`;
+                
+                copyTextToClipboard(shareUrl);
+                showToast("🔗 ¡Enlace compartible copiado al portapapeles!", "success");
+            } catch (e) {
+                showToast("❌ Error al generar el enlace compartible.", "error");
+            }
+        }
+
+        function loadFromUrlHash() {
+            try {
+                const hash = window.location.hash;
+                if (hash && hash.includes('adviento=')) {
+                    const base64 = hash.split('adviento=')[1].split('&')[0];
+                    const jsonStr = decodeURIComponent(escape(atob(base64)));
+                    const parsed = JSON.parse(jsonStr);
+                    appData = mergeWithDefault(parsed);
+                    saveToLocalStorage();
+                    return true;
+                }
+            } catch (e) {
+                console.warn("No se pudo leer configuración desde la URL", e);
+            }
+            return false;
+        }
+
+        function copySourceCodeSnippet() {
+            const snippet = `const DEFAULT_CONTENT = ${JSON.stringify(appData, null, 4)};`;
+            copyTextToClipboard(snippet);
+            showToast("📋 Código DEFAULT_CONTENT copiado. Pégalo en contenido.js.", "success");
+        }
+
+        function copyTextToClipboard(text) {
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            textArea.style.position = "fixed";
+            textArea.style.left = "-9999px";
+            document.body.appendChild(textArea);
+            textArea.select();
+            document.execCommand("copy");
+            document.body.removeChild(textArea);
+        }
+
+        /* =========================================================================
+           9. MODALES DE AYUDA Y NOTIFICACIONES TOAST
+        ========================================================================= */
+        function openHelpModal() {
+            const m = document.getElementById('help-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeHelpModal() {
+            const m = document.getElementById('help-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+
+            let borderClass = 'border-amber-500/50 bg-slate-900/95 text-amber-100';
+            if (type === 'success') borderClass = 'border-emerald-500/60 bg-slate-900/95 text-emerald-200';
+            if (type === 'error') borderClass = 'border-red-500/60 bg-slate-900/95 text-red-200';
+            if (type === 'locked') borderClass = 'border-slate-600 bg-slate-900/95 text-slate-200';
+
+            toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border ${borderClass} shadow-2xl backdrop-blur-md text-xs sm:text-sm font-medium text-center transition-all duration-300 transform translate-y-0 opacity-100`;
+            toast.textContent = message;
+
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', '-translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3800);
+        }
+
+        /* =========================================================================
+           10. ANIMACIÓN DE NIEVE INVERNAL SUAVE (CANVAS)
+        ========================================================================= */
+        function initSnowEffect() {
+            const canvas = document.getElementById('snow-canvas');
+            const ctx = canvas.getContext('2d');
+            let width = canvas.width = window.innerWidth;
+            let height = canvas.height = window.innerHeight;
+
+            window.addEventListener('resize', () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            });
+
+            const flakeCount = Math.min(90, Math.floor(width / 14));
+            const flakes = Array.from({ length: flakeCount }, () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: Math.random() * 2.5 + 1,
+                speedY: Math.random() * 0.7 + 0.3,
+                speedX: Math.random() * 0.4 - 0.2,
+                opacity: Math.random() * 0.6 + 0.2
+            }));
+
+            function animateSnow() {
+                ctx.clearRect(0, 0, width, height);
+                for (let f of flakes) {
+                    ctx.beginPath();
+                    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
+                    ctx.fill();
+
+                    f.y += f.speedY;
+                    f.x += f.speedX;
+
+                    if (f.y > height) {
+                        f.y = -5;
+                        f.x = Math.random() * width;
+                    }
+                    if (f.x > width) f.x = 0;
+                    if (f.x < 0) f.x = width;
+                }
+                requestAnimationFrame(animateSnow);
+            }
+            animateSnow();
+        }
+
+        // Arrancar al cargar la ventana
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
