@@ -1,6 +1,6 @@
 /* ==========================================================================
    CONTENIDO DEL ÁRBOL DE ADVIENTO
-   Edita este archivo para cambiar lo que aparece en cada esfera (días 5 al 24).
+   Edita este archivo para cambiar lo que aparece en cada esfera (días 4 al 24). Cada esfera se abre a las 9:00 PM de su día.
    - title:    título de la sorpresa
    - message:  mensaje (usa 
  para saltos de línea)
@@ -11,9 +11,16 @@
 const DEFAULT_CONTENT = {
     meta: {
         title: "Árbol de Adviento 2026",
-        subtitle: "20 días de sorpresas especiales del 5 al 24 de diciembre. Haz clic en una esfera disponible para descubrir tu regalo del día."
+        subtitle: "21 días de sorpresas especiales del 4 al 24 de diciembre. Haz clic en una esfera disponible para descubrir tu regalo del día."
     },
     days: {
+        4: {
+            title: "¡Vale por una comida o bebida! 🍔🥤",
+            message: "Lo que se te antoje de Rappi, invita tu novio.\n\nElige lo que quieras, dime qué es y yo lo pido ❤️\nVálido esta Navidad y cuando quieras.",
+            image: "imagenes/dia4.jpg",
+            link: "",
+            linkText: ""
+        },
         5: {
             title: "¡Comienza la cuenta regresiva! ✨",
             message: "Hoy 5 de diciembre encendemos la primera luz de nuestro Árbol de Adviento.\n\nDurante los próximos 20 días encontrarás aquí pequeños detalles, recuerdos, canciones y sorpresas preparadas especialmente para ti. ¡Que comience la magia!",
