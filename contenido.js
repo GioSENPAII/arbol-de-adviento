@@ -11,7 +11,7 @@
 const DEFAULT_CONTENT = {
     meta: {
         title: "Árbol de Adviento 2026",
-        subtitle: "21 días de sorpresas especiales del 4 al 24 de diciembre. Haz clic en una esfera disponible para descubrir tu regalo del día."
+        subtitle: "Para ti, mi amor ❤️ Cada noche a las 9:00 PM se encenderá una nueva esfera con una sorpresa pensada solo para ti. 21 noches, 21 detalles y todo mi cariño hasta Navidad. 🎄"
     },
     days: {
         4: {
