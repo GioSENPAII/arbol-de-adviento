@@ -22,11 +22,11 @@ const DEFAULT_CONTENT = {
             linkText: ""
         },
         5: {
-            title: "¡Comienza la cuenta regresiva! ✨",
-            message: "Hoy 5 de diciembre encendemos la primera luz de nuestro Árbol de Adviento.\n\nDurante los próximos 20 días encontrarás aquí pequeños detalles, recuerdos, canciones y sorpresas preparadas especialmente para ti. ¡Que comience la magia!",
-            image: "https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=800&q=80",
-            link: "https://open.spotify.com/playlist/37i9dQZF1DX0Yxoavh5qJV",
-            linkText: "Escuchar Playlist Navideña"
+            title: "Una canción para ti 💙",
+            message: "No pasa un solo día sin que agradezca que la vida te haya puesto en mi camino.\n\nEsta canción te la dedico con todo el amor que llevo dentro. 💙",
+            image: "imagenes/dia5.jpg",
+            link: "",
+            linkText: ""
         },
         6: {
             title: "Tarde de Chocolate Caliente ☕",
