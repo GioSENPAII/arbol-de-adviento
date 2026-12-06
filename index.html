@@ -1196,7 +1196,9 @@
 
             document.getElementById('modal-day-badge').textContent = `${dayNum} de Diciembre, 2026`;
             document.getElementById('modal-day-title').textContent = dayInfo.title;
-            document.getElementById('modal-day-message').textContent = dayInfo.message;
+            const msgEl = document.getElementById('modal-day-message');
+            msgEl.textContent = dayInfo.message || '';
+            msgEl.parentElement.classList.toggle('hidden', !(dayInfo.message && dayInfo.message.trim()));
 
             // Imagen / GIF opcional
             const mediaContainer = document.getElementById('modal-media-container');

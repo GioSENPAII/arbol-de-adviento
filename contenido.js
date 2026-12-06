@@ -23,7 +23,7 @@ const DEFAULT_CONTENT = {
         },
         5: {
             title: "Una canción para ti 💙",
-            message: "No pasa un solo día sin que agradezca que la vida te haya puesto en mi camino.\n\nEsta canción te la dedico con todo el amor que llevo dentro. 💙",
+            message: "",
             image: "imagenes/dia5.jpg",
             link: "",
             linkText: ""
