@@ -29,9 +29,9 @@ const DEFAULT_CONTENT = {
             linkText: ""
         },
         6: {
-            title: "Tarde de Chocolate Caliente ☕",
-            message: "Este día es oficial: tienes un vale válido por una taza gigante de chocolate caliente (con malvaviscos incluidos) en nuestra cafetería favorita o preparado en casa.",
-            image: "https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=800&q=80",
+            title: "Para esta nocheeee… ¡un collageeeeeee! 📸🎄",
+            message: "Nuestros momentos favoritos, colgados en nuestro propio arbolito. ❤️",
+            image: "imagenes/dia6.jpg",
             link: "",
             linkText: ""
         },
