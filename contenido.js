@@ -36,11 +36,11 @@ const DEFAULT_CONTENT = {
             linkText: ""
         },
         7: {
-            title: "Una canción que me recuerda a ti 🎶",
-            message: "Hay melodías que instantáneamente traen buenos recuerdos. Dale play a esta canción y piensa en todo lo bonito que hemos compartido este año.",
-            image: "",
-            link: "https://www.youtube.com/watch?v=aAkMkVFwAoo",
-            linkText: "Escuchar en YouTube"
+            title: "¡Todos a bordo del Expreso Polar! 🚂✨",
+            message: "Este boleto es tuyo: vale por una noche de película para ver juntos El Expreso Polar.\n\nPuedes canjearlo cuando tú quieras, solo dime \"¡Todos a bordo!\" y yo preparo las cobijas, el chocolate caliente y las palomitas. 🎬☕❤️",
+            image: "imagenes/dia7.jpg",
+            link: "",
+            linkText: ""
         },
         8: {
             title: "Noche de Película Navideña 🎬",
