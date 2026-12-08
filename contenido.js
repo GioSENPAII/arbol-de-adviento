@@ -37,7 +37,7 @@ const DEFAULT_CONTENT = {
         },
         7: {
             title: "¡Todos a bordo del Expreso Polar! 🚂✨",
-            message: "Este boleto es tuyo: vale por una noche de película para ver juntos El Expreso Polar.\n\nPuedes canjearlo cuando tú quieras, solo dime \"¡Todos a bordo!\" y yo preparo las cobijas, el chocolate caliente y las palomitas. 🎬☕❤️",
+            message: "Este boleto es tuyo: vale por una noche de película para ver juntos El Expreso Polar en línea.\n\nPuedes canjearlo cuando tú quieras, solo dime \"¡Todos a bordo!\". Tú prepara tu chocolate caliente y tus palomitas, y nos vemos en la función. 🎬☕❤️",
             image: "imagenes/dia7.jpg",
             link: "",
             linkText: ""
