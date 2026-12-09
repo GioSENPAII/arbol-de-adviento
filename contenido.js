@@ -43,9 +43,10 @@ const DEFAULT_CONTENT = {
             linkText: ""
         },
         8: {
-            title: "Noche de Película Navideña 🎬",
-            message: "Tú eliges la película navideña de hoy (sí, incluso si es un clásico que ya vimos mil veces). Yo me encargo de las palomitas y las cobijas.",
-            image: "https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=800&q=80",
+            title: "Flores para ti 💐",
+            message: "Un ramo que nunca se marchita, igual que lo que siento por ti. ❤️",
+            image: "",
+            special: "flores",
             link: "",
             linkText: ""
         },
