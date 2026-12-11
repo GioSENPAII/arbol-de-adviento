@@ -58,9 +58,16 @@ const DEFAULT_CONTENT = {
             linkText: ""
         },
         10: {
-            title: "Paseo bajo las luces de la ciudad 🎄",
-            message: "Hoy toca salir a caminar sin prisa para ver las luces y decoraciones navideñas de la ciudad. ¡Abrígate bien!",
-            image: "https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=800&q=80",
+            title: "Una tarjeta para raspar 🎁",
+            message: "Raspa la tarjeta con tu dedo para descubrir tu sorpresa. 👆✨",
+            image: "",
+            special: "raspa",
+            scratch: {
+                emoji: "🧺",
+                title: "Vale por un picnic",
+                text: "Tú eliges el día y el lugar, yo llevo la canasta. ❤️",
+                note: "Válido cuando tú quieras"
+            },
             link: "",
             linkText: ""
         },

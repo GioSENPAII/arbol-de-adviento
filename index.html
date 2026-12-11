@@ -366,6 +366,23 @@
         @keyframes bqRise { 0% { transform: translateY(0) rotate(0); opacity: 0; } 10% { opacity: .9; } 90% { opacity: .7; } 100% { transform: translateY(-420px) rotate(40deg); opacity: 0; } }
         .bq-petal { position: absolute; top: -14px; width: 9px; height: 12px; border-radius: 60% 10% 60% 10%; background: linear-gradient(135deg, #fda4af, #e11d48); pointer-events: none; animation: bqFall linear infinite; opacity: 0; }
         @keyframes bqFall { 0% { transform: translate(0,0) rotate(0); opacity: 0; } 10% { opacity: .9; } 100% { transform: translate(40px, 420px) rotate(320deg); opacity: 0; } }
+        /* ---- Tarjeta para raspar ---- */
+        .scratch-wrap { position: relative; border-radius: 1rem; overflow: hidden; aspect-ratio: 4 / 3; max-height: 55vh; margin: 0 auto; user-select: none; -webkit-user-select: none; }
+        .scratch-prize {
+            position: absolute; inset: 0; padding: 14px;
+            background: repeating-linear-gradient(0deg, rgba(220,38,38,.85) 0 14px, transparent 14px 28px), repeating-linear-gradient(90deg, rgba(220,38,38,.85) 0 14px, #fff 14px 28px);
+        }
+        .scratch-ticket {
+            height: 100%; border-radius: .75rem; background: #fffaf0; color: #7f1d1d; box-shadow: 0 4px 14px rgba(0,0,0,.35);
+            display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 10px 16px; gap: 4px;
+            border: 2px dashed #f59e0b;
+        }
+        .scratch-ticket .st-emoji { font-size: clamp(40px, 12vw, 64px); line-height: 1; }
+        .scratch-ticket .st-title { font-family: 'Playfair Display', serif; font-weight: 700; font-size: clamp(22px, 6.5vw, 32px); line-height: 1.1; color: #b91c1c; }
+        .scratch-ticket .st-text { font-size: clamp(13px, 3.6vw, 16px); color: #57534e; }
+        .scratch-ticket .st-note { margin-top: 4px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #15803d; font-weight: 700; }
+        .scratch-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; transition: opacity .6s ease; }
+        .scratch-canvas.done { opacity: 0; pointer-events: none; }
         @media (prefers-reduced-motion: reduce) {
             .ornament-swing, .bulb, .tl-bulb, .star-rays, .sky-star { animation: none !important; }
         }
@@ -1238,6 +1255,10 @@
             if (dayInfo.special === 'flores') {
                 specialEl.innerHTML = buildFlowersHTML();
                 specialEl.classList.remove('hidden');
+            } else if (dayInfo.special === 'raspa') {
+                specialEl.innerHTML = buildScratchHTML(dayInfo.scratch || {});
+                specialEl.classList.remove('hidden');
+                requestAnimationFrame(() => requestAnimationFrame(initScratchCard));
             } else {
                 specialEl.innerHTML = '';
                 specialEl.classList.add('hidden');
@@ -1622,6 +1643,88 @@
                 floats += `<span class="bq-petal" style="left:${(Math.random() * 90).toFixed(1)}%;animation-duration:${6 + Math.random() * 5}s;animation-delay:${(1.5 + Math.random() * 7).toFixed(1)}s"></span>`;
             }
             return `<div class="bouquet">${svg}${floats}</div>`;
+        }
+
+        /* =========================================================================
+           TARJETA PARA RASPAR
+        ========================================================================= */
+        function escapeHTML(t) {
+            return String(t || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+
+        function buildScratchHTML(card) {
+            return `<div class="scratch-wrap" id="scratch-wrap">
+                <div class="scratch-prize"><div class="scratch-ticket">
+                    <div class="st-emoji">${escapeHTML(card.emoji || '🎁')}</div>
+                    <div class="st-title">${escapeHTML(card.title || 'Sorpresa')}</div>
+                    <div class="st-text">${escapeHTML(card.text || '')}</div>
+                    ${card.note ? `<div class="st-note">${escapeHTML(card.note)}</div>` : ''}
+                </div></div>
+                <canvas class="scratch-canvas" id="scratch-canvas" aria-label="Raspa aquí"></canvas>
+            </div>`;
+        }
+
+        function initScratchCard() {
+            const canvas = document.getElementById('scratch-canvas');
+            if (!canvas) return;
+            const rect = canvas.getBoundingClientRect();
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = Math.round(rect.width * dpr);
+            canvas.height = Math.round(rect.height * dpr);
+            const ctx = canvas.getContext('2d');
+            ctx.scale(dpr, dpr);
+            const w = rect.width, h = rect.height;
+
+            // Capa plateada
+            const g = ctx.createLinearGradient(0, 0, w, h);
+            g.addColorStop(0, '#d4d4d8'); g.addColorStop(0.45, '#f4f4f5'); g.addColorStop(0.55, '#a1a1aa'); g.addColorStop(1, '#e4e4e7');
+            ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+            // Brillitos
+            for (let i = 0; i < 90; i++) {
+                ctx.fillStyle = `rgba(255,255,255,${Math.random() * 0.6})`;
+                ctx.fillRect(Math.random() * w, Math.random() * h, 2, 2);
+            }
+            // Copos y texto
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.font = `${Math.round(w * 0.06)}px serif`;
+            ctx.fillStyle = 'rgba(113,113,122,.55)';
+            [[0.12, 0.18], [0.88, 0.2], [0.1, 0.82], [0.9, 0.8], [0.3, 0.12], [0.7, 0.88]].forEach(([x, y]) => ctx.fillText('❄', x * w, y * h));
+            ctx.fillStyle = '#52525b';
+            ctx.font = `700 ${Math.round(w * 0.085)}px Inter, sans-serif`;
+            ctx.fillText('¡Raspa aquí!', w / 2, h / 2 - w * 0.04);
+            ctx.font = `500 ${Math.round(w * 0.045)}px Inter, sans-serif`;
+            ctx.fillText('usa tu dedo 👆', w / 2, h / 2 + w * 0.06);
+
+            ctx.globalCompositeOperation = 'destination-out';
+            ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+            ctx.lineWidth = Math.max(28, w * 0.1);
+
+            let drawing = false, last = null, moves = 0, finished = false;
+            const pos = e => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+            const scratch = (p) => {
+                ctx.beginPath();
+                if (last) { ctx.moveTo(last[0], last[1]); ctx.lineTo(p[0], p[1]); ctx.stroke(); }
+                ctx.arc(p[0], p[1], ctx.lineWidth / 2, 0, Math.PI * 2); ctx.fill();
+                last = p;
+                if (++moves % 8 === 0) checkDone();
+            };
+            const checkDone = () => {
+                if (finished) return;
+                const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+                let clear = 0, total = 0;
+                for (let i = 3; i < data.length; i += 4 * 40) { total++; if (data[i] < 40) clear++; }
+                if (clear / total > 0.5) {
+                    finished = true;
+                    canvas.classList.add('done');
+                    triggerFestiveConfetti();
+                    showToast('🎉 ¡Descubriste tu sorpresa!', 'success');
+                }
+            };
+            canvas.addEventListener('pointerdown', e => { drawing = true; last = null; canvas.setPointerCapture(e.pointerId); scratch(pos(e)); });
+            canvas.addEventListener('pointermove', e => { if (drawing) scratch(pos(e)); });
+            const stop = () => { drawing = false; last = null; checkDone(); };
+            canvas.addEventListener('pointerup', stop);
+            canvas.addEventListener('pointercancel', stop);
         }
 
         // Arrancar al cargar la ventana
