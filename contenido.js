@@ -51,9 +51,9 @@ const DEFAULT_CONTENT = {
             linkText: ""
         },
         9: {
-            title: "Pequeño recordatorio de gratitud 🌟",
-            message: "En medio del ruido y las prisas de diciembre, quiero detenerme un segundo para decirte gracias por estar en mi vida y hacer cada día más ligero.",
-            image: "",
+            title: "Para este día te envío… ¡un elfo twerkeando! 🧝🍑",
+            message: "Para que te rías un ratito. 😂❤️",
+            image: "imagenes/dia9.gif",
             link: "",
             linkText: ""
         },
