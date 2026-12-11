@@ -65,7 +65,7 @@ const DEFAULT_CONTENT = {
             scratch: {
                 emoji: "🧺",
                 title: "Vale por un picnic",
-                text: "Tú eliges el día y el lugar, yo llevo la canasta. ❤️",
+                text: "Lo organizamos juntos: elegimos el día y el lugar, y armamos la canasta entre los dos. ❤️",
                 note: "Válido cuando tú quieras"
             },
             link: "",
