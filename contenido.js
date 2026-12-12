@@ -72,9 +72,13 @@ const DEFAULT_CONTENT = {
             linkText: ""
         },
         11: {
-            title: "Antojo dulce del día 🍪",
-            message: "Vale canjeable por galletas recién horneadas, churros o tu postre favorito de temporada. ¡Sin excusas!",
-            image: "https://images.unsplash.com/photo-1481391319762-47dff72954d9?auto=format&fit=crop&w=800&q=80",
+            title: "Una mariposa con un mensaje 🦋",
+            message: "",
+            image: "",
+            special: "mariposa",
+            butterfly: {
+                lines: ["FELIZ CASI NAVIDAD", "BRENDIS"]
+            },
             link: "",
             linkText: ""
         },
