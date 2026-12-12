@@ -83,9 +83,21 @@ const DEFAULT_CONTENT = {
             linkText: ""
         },
         12: {
-            title: "¡Ya llegamos a la mitad del árbol! ❄️",
-            message: "12 de diciembre: ya hemos abierto la mitad de las esferas. Lo mejor de esta temporada apenas está por venir.",
+            title: "¡Un cupón para ti! 🎨",
+            message: "Toca el botón para reclamarlo y ponemos fecha juntos. ❤️",
             image: "",
+            special: "cupon",
+            coupon: {
+                kicker: "Cupón especial",
+                titleHTML: "Vale por un día de <em>pintura y dibujo</em>",
+                text: "Una tarde para crear juntos, con muchos colores… y comidita rica para recargar energía. 🍕🍪",
+                items: ["🎨 Pinturas", "✏️ Dibujo", "🍕 Comidita", "🥤 Snacks", "❤️ Tú y yo"],
+                emojis: ["🎨", "🖌️", "🍕"],
+                note: "Válido cuando tú quieras",
+                button: "¡Lo quiero canjear! 🎨",
+                doneText: "¡Reclamado! 💌",
+                stamp: "¡APROBADO! ❤️"
+            },
             link: "",
             linkText: ""
         },

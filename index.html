@@ -383,6 +383,36 @@
         .scratch-ticket .st-note { margin-top: 4px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #15803d; font-weight: 700; }
         .scratch-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; transition: opacity .6s ease; }
         .scratch-canvas.done { opacity: 0; pointer-events: none; }
+        /* ===== Cupón ===== */
+        .coupon { position: relative; display: flex; border-radius: 18px; overflow: visible; filter: drop-shadow(0 10px 18px rgba(0,0,0,.18)); animation: cp-in .8s cubic-bezier(.2,1.3,.4,1) both; }
+        @keyframes cp-in { from { opacity: 0; transform: translateY(18px) rotate(-4deg) scale(.9); } to { opacity: 1; transform: none; } }
+        .cp-main { position: relative; flex: 1; min-width: 0; padding: 18px 16px 16px 18px; border-radius: 18px 0 0 18px; overflow: hidden;
+            background: radial-gradient(circle at 12% 18%, rgba(244,114,182,.22) 0 38px, transparent 39px), radial-gradient(circle at 88% 85%, rgba(56,189,248,.2) 0 44px, transparent 45px), radial-gradient(circle at 70% 12%, rgba(250,204,21,.25) 0 26px, transparent 27px), #fffaf0; }
+        .cp-stub { position: relative; width: 74px; flex-shrink: 0; border-radius: 0 18px 18px 0; background: linear-gradient(160deg, #be123c, #9f1239); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border-left: 3px dashed #fffaf0; }
+        .cp-stub::before, .cp-stub::after { content: ''; position: absolute; left: -12px; width: 22px; height: 22px; border-radius: 50%; background: #0c1426; }
+        .cp-stub::before { top: -11px; } .cp-stub::after { bottom: -11px; }
+        .cp-stub .cp-vale { writing-mode: vertical-rl; transform: rotate(180deg); font-family: 'Playfair Display', serif; font-weight: 700; letter-spacing: .3em; font-size: 20px; }
+        .cp-stub .cp-num { font-size: 10px; letter-spacing: .1em; opacity: .85; }
+        .cp-kicker { padding-right: 78px; font-size: 10px; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; color: #be123c; }
+        .cp-title { font-family: 'Playfair Display', serif; font-weight: 700; color: #1c1917; font-size: clamp(20px, 5.8vw, 27px); line-height: 1.12; margin: 4px 0 6px; }
+        .cp-title em { font-style: normal; background: linear-gradient(90deg, #ec4899, #f59e0b, #22c55e, #3b82f6, #a855f7); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .cp-sub { font-size: clamp(13px, 3.6vw, 15px); color: #57534e; }
+        .cp-items { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+        .cp-items span { font-size: 12px; padding: 3px 9px; border-radius: 999px; background: #fff; border: 1px solid #e7e5e4; color: #44403c; }
+        .cp-note { margin-top: 10px; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: #15803d; }
+        .cp-emojis { position: absolute; right: 8px; top: 8px; font-size: 22px; }
+        .cp-emojis span { display: inline-block; animation: cp-bob 2.4s ease-in-out infinite; }
+        .cp-emojis span:nth-child(2) { animation-delay: .4s; } .cp-emojis span:nth-child(3) { animation-delay: .8s; }
+        @keyframes cp-bob { 0%,100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-5px) rotate(6deg); } }
+        .cp-stamp { position: absolute; left: 50%; top: 52%; transform: translate(-50%,-50%) rotate(-14deg) scale(2.4); opacity: 0; pointer-events: none;
+            border: 3px solid #16a34a; color: #16a34a; border-radius: 10px; padding: 4px 12px; font-weight: 900; letter-spacing: .12em; font-size: clamp(14px, 4.4vw, 19px); background: rgba(255,250,240,.8); white-space: nowrap; }
+        .coupon.stamped .cp-stamp { animation: cp-stamp .45s cubic-bezier(.3,1.6,.5,1) forwards; }
+        @keyframes cp-stamp { to { opacity: .92; transform: translate(-50%,-50%) rotate(-14deg) scale(1); } }
+        .cp-btn { display: block; margin: 14px auto 0; padding: 10px 22px; border-radius: 999px; font-weight: 700; color: #fff; background: linear-gradient(90deg, #ec4899, #f59e0b); box-shadow: 0 6px 14px rgba(236,72,153,.35); transition: transform .15s; }
+        .cp-btn:active { transform: scale(.95); }
+        .cp-btn[disabled] { background: #15803d; box-shadow: none; cursor: default; }
+        @media (max-width: 380px) { .cp-stub { width: 58px; } .cp-stub .cp-vale { font-size: 17px; } .cp-main { padding: 16px 12px 14px 14px; } .cp-emojis { font-size: 18px; } }
+        @media (prefers-reduced-motion: reduce) { .coupon, .cp-emojis span { animation: none; } }
         /* ---- Mariposa mensajera ---- */
         .bf-stage { position: relative; overflow: hidden; border-radius: 1rem; min-height: 280px; padding: 48px 14px 56px;
             display: flex; align-items: center; justify-content: center;
@@ -1285,6 +1315,10 @@
                 specialEl.innerHTML = buildButterflyHTML(dayInfo.butterfly || {});
                 specialEl.classList.remove('hidden');
                 requestAnimationFrame(() => requestAnimationFrame(startButterfly));
+            } else if (dayInfo.special === 'cupon') {
+                specialEl.innerHTML = buildCouponHTML(dayInfo.coupon || {}, dayNum);
+                specialEl.classList.remove('hidden');
+                initCoupon(dayInfo.coupon || {}, dayNum);
             } else if (dayInfo.special === 'raspa') {
                 specialEl.innerHTML = buildScratchHTML(dayInfo.scratch || {});
                 specialEl.classList.remove('hidden');
@@ -1681,6 +1715,40 @@
         ========================================================================= */
         function escapeHTML(t) {
             return String(t || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+
+        const COUPON_KEY = 'advent_tree_2026_coupon_';
+        function buildCouponHTML(c, dayNum) {
+            const items = (c.items || []).map(i => `<span>${escapeHTML(i)}</span>`).join('');
+            const emojis = (c.emojis || ['🎨', '🖌️', '🍕']).map(e => `<span>${escapeHTML(e)}</span>`).join('');
+            const used = localStorage.getItem(COUPON_KEY + dayNum) === '1';
+            return `<div class="coupon${used ? ' stamped' : ''}" id="coupon">
+                <div class="cp-main">
+                    <div class="cp-emojis">${emojis}</div>
+                    <div class="cp-kicker">${escapeHTML(c.kicker || 'Cupón especial')}</div>
+                    <div class="cp-title">${c.titleHTML || escapeHTML(c.title || 'Vale por una sorpresa')}</div>
+                    <div class="cp-sub">${escapeHTML(c.text || '')}</div>
+                    ${items ? `<div class="cp-items">${items}</div>` : ''}
+                    ${c.note ? `<div class="cp-note">${escapeHTML(c.note)}</div>` : ''}
+                    <div class="cp-stamp">${escapeHTML(c.stamp || '¡APROBADO! ❤️')}</div>
+                </div>
+                <div class="cp-stub"><div class="cp-vale">VALE</div><div class="cp-num">N° ${String(dayNum).padStart(3, '0')}</div></div>
+            </div>
+            <button class="cp-btn" id="cp-btn" ${used ? 'disabled' : ''}>${used ? escapeHTML(c.doneText || '¡Cupón reclamado! 💌') : escapeHTML(c.button || '¡Lo quiero canjear!')}</button>`;
+        }
+
+        function initCoupon(c, dayNum) {
+            const btn = document.getElementById('cp-btn');
+            if (!btn) return;
+            btn.addEventListener('click', () => {
+                document.getElementById('coupon').classList.add('stamped');
+                btn.disabled = true;
+                btn.textContent = c.doneText || '¡Cupón reclamado! 💌';
+                try { localStorage.setItem(COUPON_KEY + dayNum, '1'); } catch (e) {}
+                setTimeout(() => {
+                    if (typeof confetti === 'function') confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 }, colors: ['#ec4899', '#f59e0b', '#22c55e', '#3b82f6', '#a855f7'] });
+                }, 300);
+            });
         }
 
         function buildScratchHTML(card) {
