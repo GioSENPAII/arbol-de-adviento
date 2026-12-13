@@ -102,9 +102,15 @@ const DEFAULT_CONTENT = {
             linkText: ""
         },
         13: {
-            title: "Un deseo para el próximo año 🌠",
-            message: "Tómate un minuto hoy para escribir o pensar en 3 cosas que te haría muy feliz cumplir en 2027. ¡Yo te apoyaré en cada una!",
+            title: "Una bola de nieve con nosotros adentro ❄️",
+            message: "Para que siempre tengas un pedacito de invierno con nosotros dos. Cada vez que la agites, acuérdate de que te quiero muchísimo. ❤️",
             image: "",
+            special: "bola",
+            globe: {
+                image: "imagenes/dia13.png",
+                plaque: "Tú y yo · Navidad 2026",
+                hint: "Toca la esfera o agita tu celular ❄️"
+            },
             link: "",
             linkText: ""
         },
