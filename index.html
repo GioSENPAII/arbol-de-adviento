@@ -866,6 +866,8 @@
         const FIRST_DAY = 4;
         const LAST_DAY = 24;
         const UNLOCK_HOUR = 21; // 9:00 PM
+        // Horarios especiales por día: { día: [hora, minuto] }
+        const UNLOCK_OVERRIDES = { 14: [21, 15] }; // 14 dic: 9:15 PM
 
         // Estructura piramidal de los 21 días (del 4 al 24)
         const TREE_ROWS = [
@@ -1010,7 +1012,8 @@
 
         function getDayUnlockDate(dayNum) {
             // Diciembre es mes 11 en JavaScript (0-indexed)
-            return new Date(2026, 11, dayNum, UNLOCK_HOUR, 0, 0, 0);
+            const [h, m] = UNLOCK_OVERRIDES[dayNum] || [UNLOCK_HOUR, 0];
+            return new Date(2026, 11, dayNum, h, m, 0, 0);
         }
 
         function isDayUnlocked(dayNum) {
@@ -1023,7 +1026,7 @@
         function isDayToday(dayNum) {
             const now = getEffectiveNow();
             const start = getDayUnlockDate(dayNum);
-            const end = new Date(start.getTime() + 24 * 60 * 60 * 1000);
+            const end = getDayUnlockDate(dayNum + 1);
             return now >= start && now < end;
         }
 
