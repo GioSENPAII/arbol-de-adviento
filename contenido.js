@@ -115,8 +115,8 @@ const DEFAULT_CONTENT = {
             linkText: ""
         },
         14: {
-            title: "Vale por un masaje relajante 💆‍♂️",
-            message: "Diciembre puede ser agotador. Este cupón te da derecho a 20 minutos de descanso total y cero preocupaciones.",
+            title: "5 cosas que has cambiado en mí 💌",
+            message: "¿Creíste que no había visto el TikTok? ¡Pues no!! Déjame decirte aquello que has cambiado en mí, en mi vida:\n\n1️⃣ Eres mi salvavidas número uno. Cuando estoy en aprietos o me siento triste, sé que tú estarás ahí para mí, no solo en los buenos momentos.\n\n2️⃣ Me motivas a ser la mejor versión de mí mismo. No digas \"amor\", con todo aquello que haces día con día de verdad me inspiras como no tienes idea: eres trabajadora, inteligente, además haces ejercicio y no digas un chingo de cosas más.\n\n3️⃣ Eres mi testigo en la vida. Aunque esta razón sea corta, de verdad me alegra que existas para estar a mi lado; basta con eso para sentirme feliz y tranquilo.\n\n4️⃣ Ya salgo un poco más de la casa y me tengo que poner creativo jajaja. Y no es algo malo: haces que mi cerebro carbure de otras maneras que no hacía antes. Aprendo contigo.\n\n5️⃣ Definitivamente, aprender a estar en una relación. Te agradezco por cada enseñanza, momento y dificultad que me ha hecho evolucionar como pareja. Por siempre estaré agradecido contigo, amor.\n\nTE AMOOOOO ❤️",
             image: "",
             link: "",
             linkText: ""
