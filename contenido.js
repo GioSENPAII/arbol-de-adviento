@@ -122,9 +122,16 @@ const DEFAULT_CONTENT = {
             linkText: ""
         },
         15: {
-            title: "Espíritu de Navidad en el aire 🦌",
-            message: "Faltan solo 10 días para Navidad. Que la paz, la alegría y las risas nunca falten en tu mesa.",
-            image: "https://images.unsplash.com/photo-1576919228236-a097c32a5cd4?auto=format&fit=crop&w=800&q=80",
+            title: "Timoteo tiene algo que decirte 🐶🎅",
+            message: "",
+            image: "",
+            special: "perrito",
+            dog: {
+                name: "Timoteo",
+                text: "¡Feliz Navidad!",
+                hint: "Toca a Timoteo 🐶",
+                barks: ["¡Guau guau! 🐾", "¡Feliz Navidad! 🎄", "¡Te quiero! ❤️"]
+            },
             link: "",
             linkText: ""
         },
