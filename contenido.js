@@ -136,9 +136,26 @@ const DEFAULT_CONTENT = {
             linkText: ""
         },
         16: {
-            title: "¡Comienzan las Posadas! 🕯️",
-            message: "Hoy inician las tradicionales posadas. Que nunca nos falte ponche calientito, buena compañía y motivos para celebrar.",
+            title: "Un reporte urgente del Polo Norte 🎅📜",
+            message: "",
             image: "",
+            special: "reporte",
+            report: {
+                org: "Polo Norte · Oficina de Santa",
+                title: "Lista de Niños Buenos 2026",
+                intro: "¿Pero qué tenemos por aquí?…",
+                name: "Brendis",
+                items: ["Súper inteligente", "Bonita", "Amable", "Nunca deja de esforzarse"],
+                barsTitle: "Análisis de Santa",
+                bars: [
+                    { label: "💪 Esfuerzo" },
+                    { label: "🌱 Resiliencia", over: true }
+                ],
+                overText: "¡Fuera de escala! 📈",
+                stampHTML: "Verificado por Santa<br>Sin ninguna equivocación",
+                gift: "Brendis, prepárate para Navidad… ¡se viene un regalo muy padre!",
+                sign: "— Santa Claus 🎅"
+            },
             link: "",
             linkText: ""
         },

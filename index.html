@@ -10,7 +10,7 @@
     <!-- Google Fonts: Cinzel Decorative, Playfair Display & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Dancing+Script:wght@600;700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <!-- Canvas Confetti para celebración -->
@@ -383,6 +383,49 @@
         .scratch-ticket .st-note { margin-top: 4px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #15803d; font-weight: 700; }
         .scratch-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; transition: opacity .6s ease; }
         .scratch-canvas.done { opacity: 0; pointer-events: none; }
+        /* ===== Reporte del Polo Norte ===== */
+        .np-scroll { position: relative; margin: 0 6px; }
+        .np-roll { position: relative; z-index: 2; height: 22px; margin: 0 -8px; border-radius: 11px; background: linear-gradient(180deg, #a16207, #fde68a 35%, #b45309 70%, #78350f); box-shadow: 0 4px 8px rgba(0,0,0,.4); }
+        .np-paper { overflow: hidden; max-height: 0; transition: max-height 1.6s cubic-bezier(.4,0,.2,1); margin: -6px 0; position: relative; z-index: 1;
+            background: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.5), transparent 60%), linear-gradient(90deg, #e9d3a3, #f8ecd0 12%, #fbf3df 50%, #f8ecd0 88%, #e2c48e); color: #3f2a14; }
+        .np-scroll.open .np-paper { max-height: 1400px; }
+        .np-in { padding: 22px 18px 20px; text-align: center; }
+        .np-seal { width: 54px; height: 54px; margin: 0 auto 6px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ef4444, #991b1b 70%); color: #fde68a; display: flex; align-items: center; justify-content: center; font-family: 'Cinzel Decorative', serif; font-size: 22px; box-shadow: 0 3px 6px rgba(0,0,0,.35), inset 0 0 0 4px rgba(127,29,29,.6); }
+        .np-org { font-size: 10px; letter-spacing: .25em; text-transform: uppercase; color: #92400e; font-weight: 700; }
+        .np-title { font-family: 'Cinzel Decorative', serif; font-size: clamp(17px, 5vw, 22px); color: #7f1d1d; margin: 4px 0 12px; }
+        .np-hand { font-family: 'Dancing Script', cursive; font-weight: 600; font-size: clamp(20px, 6vw, 25px); min-height: 1.3em; color: #3f2a14; }
+        .np-hand .np-caret { display: inline-block; width: 2px; height: 1em; background: #3f2a14; vertical-align: -2px; animation: np-caret .8s steps(1) infinite; }
+        @keyframes np-caret { 50% { opacity: 0; } }
+        .np-name { font-family: 'Dancing Script', cursive; font-weight: 700; font-size: clamp(42px, 13vw, 58px); line-height: 1.1; color: #b91c1c; opacity: 0; transform: scale(.6); transition: opacity .5s, transform .6s cubic-bezier(.3,1.6,.5,1); text-shadow: 0 2px 0 rgba(255,255,255,.6); }
+        .np-name.on { opacity: 1; transform: none; }
+        .np-list { text-align: left; margin: 12px auto 4px; max-width: 300px; }
+        .np-item { display: flex; align-items: center; gap: 10px; padding: 6px 2px; border-bottom: 1px dashed rgba(120,72,20,.35); font-size: clamp(14px, 4vw, 16px); opacity: 0; transform: translateX(-12px); transition: opacity .4s, transform .4s; }
+        .np-item.on { opacity: 1; transform: none; }
+        .np-box { flex-shrink: 0; width: 22px; height: 22px; border: 2px solid #7c5a2b; border-radius: 5px; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #15803d; font-weight: 900; }
+        .np-box b { transform: scale(0); transition: transform .35s cubic-bezier(.3,1.8,.5,1) .25s; }
+        .np-item.on .np-box b { transform: scale(1.25); }
+        .np-sec { margin-top: 14px; font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; font-weight: 800; color: #92400e; }
+        .np-bar { margin: 8px auto 0; max-width: 300px; text-align: left; opacity: 0; transition: opacity .4s; }
+        .np-bar.on { opacity: 1; }
+        .np-bar-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+        .np-track { height: 12px; border-radius: 999px; background: rgba(120,72,20,.18); overflow: visible; position: relative; }
+        .np-fill { height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, #16a34a, #84cc16); transition: width 1.6s cubic-bezier(.3,.8,.3,1); }
+        .np-bar.max .np-fill { background: linear-gradient(90deg, #db2777, #f59e0b, #fde047); box-shadow: 0 0 10px rgba(245,158,11,.8); }
+        .np-pct.max { color: #db2777; animation: np-pulse .6s ease-in-out infinite alternate; }
+        @keyframes np-pulse { to { transform: scale(1.08); } }
+        .np-stamp { margin: 18px auto 4px; display: inline-block; border: 3px solid #b91c1c; color: #b91c1c; border-radius: 10px; padding: 6px 12px; font-weight: 900; letter-spacing: .08em; font-size: clamp(12px, 3.6vw, 15px); line-height: 1.25; text-transform: uppercase;
+            opacity: 0; transform: rotate(-8deg) scale(2.4); }
+        .np-stamp.on { animation: np-stamp .45s cubic-bezier(.3,1.6,.5,1) forwards; }
+        @keyframes np-stamp { to { opacity: .9; transform: rotate(-8deg) scale(1); } }
+        .np-gift { margin-top: 14px; opacity: 0; transform: translateY(14px); transition: opacity .6s, transform .6s; }
+        .np-gift.on { opacity: 1; transform: none; }
+        .np-gift .np-box-emoji { font-size: 46px; display: inline-block; animation: np-shake 1.4s ease-in-out infinite; }
+        @keyframes np-shake { 0%,60%,100% { transform: rotate(0); } 70% { transform: rotate(-12deg); } 80% { transform: rotate(10deg); } 90% { transform: rotate(-6deg); } }
+        .np-gift p { font-family: 'Dancing Script', cursive; font-weight: 700; font-size: clamp(21px, 6vw, 26px); color: #7f1d1d; line-height: 1.25; margin-top: 4px; }
+        .np-sign { margin-top: 10px; font-family: 'Dancing Script', cursive; font-size: 20px; color: #3f2a14; opacity: 0; transition: opacity .6s; }
+        .np-sign.on { opacity: 1; }
+        .np-replay { display: block; margin: 12px auto 0; font-size: 13px; color: #fcd34d; opacity: 0; transition: opacity .5s; }
+        .np-replay.on { opacity: 1; }
         /* ===== Perrito (Timoteo) ===== */
         .dog-stage { position: relative; border-radius: 1.25rem; overflow: hidden; height: min(440px, 112vw); background: linear-gradient(180deg, #0f1f45 0%, #2a4a8a 60%, #6d8fcf 100%); cursor: pointer; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
         .dog-stage::after { content: ''; position: absolute; left: -10%; right: -10%; bottom: -8%; height: 24%; border-radius: 50% 50% 0 0; background: radial-gradient(ellipse at 50% 0%, #fff, #dbe7fb 70%); }
@@ -1364,7 +1407,7 @@
             }
 
             // Contenido especial animado
-            stopButterfly(); stopSnowGlobe();
+            stopButterfly(); stopSnowGlobe(); stopReport();
             const specialEl = document.getElementById('modal-special');
             if (dayInfo.special === 'flores') {
                 specialEl.innerHTML = buildFlowersHTML();
@@ -1373,6 +1416,10 @@
                 specialEl.innerHTML = buildButterflyHTML(dayInfo.butterfly || {});
                 specialEl.classList.remove('hidden');
                 requestAnimationFrame(() => requestAnimationFrame(startButterfly));
+            } else if (dayInfo.special === 'reporte') {
+                specialEl.innerHTML = buildReportHTML(dayInfo.report || {});
+                specialEl.classList.remove('hidden');
+                startReport(dayInfo.report || {});
             } else if (dayInfo.special === 'perrito') {
                 specialEl.innerHTML = buildDogHTML(dayInfo.dog || {});
                 specialEl.classList.remove('hidden');
@@ -1418,7 +1465,7 @@
         }
 
         function closeDayModal() {
-            stopButterfly(); stopSnowGlobe();
+            stopButterfly(); stopSnowGlobe(); stopReport();
             const modal = document.getElementById('day-modal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
@@ -1781,6 +1828,76 @@
         ========================================================================= */
         function escapeHTML(t) {
             return String(t || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+
+        // ===== Reporte del Polo Norte =====
+        let npTimers = [];
+        function stopReport() { npTimers.forEach(clearTimeout); npTimers = []; }
+        function buildReportHTML(r) {
+            const items = (r.items || []).map(t => `<div class="np-item np-step"><span class="np-box"><b>✓</b></span><span>${escapeHTML(t)}</span></div>`).join('');
+            const bars = (r.bars || []).map(b => `<div class="np-bar np-step" data-max="${b.over ? 1 : 0}"><div class="np-bar-top"><span>${escapeHTML(b.label)}</span><span class="np-pct">0%</span></div><div class="np-track"><div class="np-fill"></div></div></div>`).join('');
+            return `<div class="np-scroll" id="np-scroll">
+                <div class="np-roll"></div>
+                <div class="np-paper"><div class="np-in">
+                    <div class="np-seal">S</div>
+                    <div class="np-org">${escapeHTML(r.org || 'Polo Norte · Oficina de Santa')}</div>
+                    <div class="np-title">${escapeHTML(r.title || 'Lista de Niños Buenos')}</div>
+                    <div class="np-hand" id="np-hand"></div>
+                    <div class="np-name np-step">${escapeHTML(r.name || '')}</div>
+                    <div class="np-list">${items}</div>
+                    ${bars ? `<div class="np-sec">${escapeHTML(r.barsTitle || 'Análisis de Santa')}</div>${bars}` : ''}
+                    <div class="np-stamp np-step">${r.stampHTML || 'Verificado'}</div>
+                    <div class="np-gift np-step"><span class="np-box-emoji">🎁</span><p>${escapeHTML(r.gift || '')}</p></div>
+                    <div class="np-sign np-step">${escapeHTML(r.sign || '— Santa 🎅')}</div>
+                </div></div>
+                <div class="np-roll"></div>
+            </div>
+            <button class="np-replay" id="np-replay">↻ Volver a leer</button>`;
+        }
+
+        function startReport(r) {
+            stopReport();
+            const scroll = document.getElementById('np-scroll');
+            if (!scroll) return;
+            const T = (fn, ms) => npTimers.push(setTimeout(fn, ms));
+            const hand = document.getElementById('np-hand');
+            const replay = document.getElementById('np-replay');
+            replay.onclick = () => {
+                scroll.classList.remove('open');
+                scroll.querySelectorAll('.on,.max').forEach(e => e.classList.remove('on', 'max'));
+                scroll.querySelectorAll('.np-fill').forEach(f => f.style.width = '0');
+                scroll.querySelectorAll('.np-pct').forEach(p => p.textContent = '0%');
+                replay.classList.remove('on');
+                npTimers.push(setTimeout(() => startReport(r), 400));
+            };
+            requestAnimationFrame(() => scroll.classList.add('open'));
+            const intro = r.intro || '¿Pero qué tenemos por aquí?…';
+            let t = 1100;
+            hand.innerHTML = '<span class="np-caret"></span>';
+            [...intro].forEach((c, i) => T(() => { hand.innerHTML = escapeHTML(intro.slice(0, i + 1)) + '<span class="np-caret"></span>'; }, t + i * 55));
+            t += intro.length * 55 + 300;
+            T(() => { hand.innerHTML = escapeHTML(intro); }, t);
+            const steps = [...scroll.querySelectorAll('.np-step')];
+            steps.forEach(el => {
+                const isBar = el.classList.contains('np-bar');
+                const isStamp = el.classList.contains('np-stamp');
+                const isGift = el.classList.contains('np-gift');
+                T(() => {
+                    el.classList.add('on');
+                    if (isBar) {
+                        const fill = el.querySelector('.np-fill'), pct = el.querySelector('.np-pct');
+                        const over = el.dataset.max === '1';
+                        requestAnimationFrame(() => { fill.style.width = '100%'; });
+                        let k = 0;
+                        const tick = () => { k = Math.min(100, k + 4); pct.textContent = k + '%'; if (k < 100) npTimers.push(setTimeout(tick, 55)); else if (over) npTimers.push(setTimeout(() => { el.classList.add('max'); pct.classList.add('max'); pct.textContent = r.overText || '¡Fuera de escala! 📈'; }, 350)); };
+                        tick();
+                    }
+                    if (isStamp && typeof confetti === 'function') setTimeout(() => confetti({ particleCount: 90, spread: 70, origin: { y: 0.55 } }), 300);
+                    if (isGift) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, t);
+                t += isBar ? 2300 : isStamp ? 1300 : el.classList.contains('np-name') ? 1100 : 650;
+            });
+            T(() => replay.classList.add('on'), t + 400);
         }
 
         // ===== Perrito (Timoteo) =====
