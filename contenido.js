@@ -160,9 +160,19 @@ const DEFAULT_CONTENT = {
             linkText: ""
         },
         17: {
-            title: "Recuerdo favorito del 2026 📸",
-            message: "Si tuvieras que elegir una sola foto o momento de este año para enmarcarlo, ¿cuál sería? Hoy brindamos por esos momentos.",
+            title: "Un rompecabezas de nosotros 🧩🎄",
+            message: "",
             image: "",
+            special: "rompecabezas",
+            puzzle: {
+                image: "imagenes/dia17.jpg",
+                cols: 3,
+                rows: 4,
+                ratio: "3 / 4",
+                hint: "Toca dos piezas para cambiarlas de lugar (o arrástralas) 🧩",
+                winTitle: "¡Lo armaste! 🎉",
+                winText: "Así de bonito encajamos tú y yo: pieza por pieza, siempre juntos. ❤️"
+            },
             link: "",
             linkText: ""
         },

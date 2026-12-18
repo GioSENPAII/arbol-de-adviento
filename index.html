@@ -383,6 +383,26 @@
         .scratch-ticket .st-note { margin-top: 4px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #15803d; font-weight: 700; }
         .scratch-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; transition: opacity .6s ease; }
         .scratch-canvas.done { opacity: 0; pointer-events: none; }
+        /* ===== Rompecabezas ===== */
+        .pz-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 13px; color: #cbd5e1; }
+        .pz-top button { font-size: 12.5px; padding: 5px 11px; border-radius: 999px; background: rgba(51,65,85,.8); color: #e2e8f0; border: 1px solid rgba(148,163,184,.3); }
+        .pz-top button:active { transform: scale(.95); }
+        .pz-board { position: relative; width: min(100%, 52vh); margin: 0 auto; border-radius: 14px; overflow: hidden; background: #0b1220; box-shadow: 0 0 0 3px #b45309, 0 0 0 6px #fde68a33, 0 12px 30px rgba(0,0,0,.5); touch-action: none; user-select: none; -webkit-user-select: none; }
+        .pz-tile { position: absolute; background-repeat: no-repeat; box-shadow: inset 0 0 0 1px rgba(255,255,255,.55); cursor: grab; transition: left .25s ease, top .25s ease, box-shadow .3s, filter .2s; }
+        .pz-tile.sel { z-index: 3; box-shadow: inset 0 0 0 3px #fbbf24, 0 0 14px rgba(251,191,36,.7); filter: brightness(1.12); }
+        .pz-tile.drag { z-index: 5; transition: none; box-shadow: inset 0 0 0 3px #fbbf24, 0 10px 24px rgba(0,0,0,.55); cursor: grabbing; }
+        .pz-tile.ok-flash { animation: pz-ok .6s ease; }
+        @keyframes pz-ok { 50% { box-shadow: inset 0 0 0 3px #4ade80, 0 0 16px rgba(74,222,128,.8); } }
+        .pz-board.solved .pz-tile { box-shadow: none; cursor: default; }
+        .pz-board.solved::after { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.55) 50%, transparent 70%); background-size: 250% 100%; animation: pz-shine 1.4s ease forwards; pointer-events: none; }
+        @keyframes pz-shine { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+        .pz-peek { position: absolute; inset: 0; background-size: cover; opacity: 0; transition: opacity .25s; pointer-events: none; z-index: 6; }
+        .pz-board.peeking .pz-peek { opacity: 1; }
+        .pz-hint { text-align: center; margin-top: 10px; font-size: 12.5px; color: #93c5fd; }
+        .pz-win { display: none; text-align: center; margin-top: 14px; }
+        .pz-win.on { display: block; animation: cp-in .7s cubic-bezier(.2,1.3,.4,1) both; }
+        .pz-win h3 { font-family: 'Playfair Display', serif; font-weight: 700; font-size: clamp(22px, 6.5vw, 28px); color: #fcd34d; }
+        .pz-win p { color: #e2e8f0; font-size: 15px; margin-top: 4px; }
         /* ===== Reporte del Polo Norte ===== */
         .np-scroll { position: relative; margin: 0 6px; }
         .np-roll { position: relative; z-index: 2; height: 22px; margin: 0 -8px; border-radius: 11px; background: linear-gradient(180deg, #a16207, #fde68a 35%, #b45309 70%, #78350f); box-shadow: 0 4px 8px rgba(0,0,0,.4); }
@@ -1407,7 +1427,7 @@
             }
 
             // Contenido especial animado
-            stopButterfly(); stopSnowGlobe(); stopReport();
+            stopButterfly(); stopSnowGlobe(); stopReport(); stopPuzzle();
             const specialEl = document.getElementById('modal-special');
             if (dayInfo.special === 'flores') {
                 specialEl.innerHTML = buildFlowersHTML();
@@ -1416,6 +1436,10 @@
                 specialEl.innerHTML = buildButterflyHTML(dayInfo.butterfly || {});
                 specialEl.classList.remove('hidden');
                 requestAnimationFrame(() => requestAnimationFrame(startButterfly));
+            } else if (dayInfo.special === 'rompecabezas') {
+                specialEl.innerHTML = buildPuzzleHTML(dayInfo.puzzle || {});
+                specialEl.classList.remove('hidden');
+                startPuzzle(dayInfo.puzzle || {});
             } else if (dayInfo.special === 'reporte') {
                 specialEl.innerHTML = buildReportHTML(dayInfo.report || {});
                 specialEl.classList.remove('hidden');
@@ -1465,7 +1489,7 @@
         }
 
         function closeDayModal() {
-            stopButterfly(); stopSnowGlobe(); stopReport();
+            stopButterfly(); stopSnowGlobe(); stopReport(); stopPuzzle();
             const modal = document.getElementById('day-modal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
@@ -1828,6 +1852,113 @@
         ========================================================================= */
         function escapeHTML(t) {
             return String(t || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+
+        // ===== Rompecabezas =====
+        let pzCleanup = null;
+        function stopPuzzle() { if (pzCleanup) { pzCleanup(); pzCleanup = null; } }
+        function buildPuzzleHTML(p) {
+            return `<div class="pz-top"><span>Movimientos: <b id="pz-moves">0</b></span>
+                    <span style="display:flex;gap:6px"><button id="pz-peek-btn">👀 Ver</button><button id="pz-shuffle">🔀 Revolver</button></span></div>
+                <div class="pz-board" id="pz-board" style="aspect-ratio:${p.ratio || '3 / 4'}">
+                    <div class="pz-peek" style="background-image:url('${escapeHTML(p.image || '')}')"></div>
+                </div>
+                <div class="pz-hint" id="pz-hint">${escapeHTML(p.hint || 'Toca dos piezas para cambiarlas de lugar (o arrástralas) 🧩')}</div>
+                <div class="pz-win" id="pz-win"><h3>${escapeHTML(p.winTitle || '¡Lo lograste! 🎉')}</h3><p>${escapeHTML(p.winText || '')}</p></div>`;
+        }
+
+        function startPuzzle(p) {
+            stopPuzzle();
+            const board = document.getElementById('pz-board');
+            if (!board) return;
+            const C = p.cols || 3, R = p.rows || 4, N = C * R;
+            const movesEl = document.getElementById('pz-moves');
+            const win = document.getElementById('pz-win');
+            const hint = document.getElementById('pz-hint');
+            let slots = [], moves = 0, sel = null, solved = false;
+            const tiles = [];
+            for (let i = 0; i < N; i++) {
+                const t = document.createElement('div');
+                t.className = 'pz-tile';
+                t.style.width = (100 / C) + '%'; t.style.height = (100 / R) + '%';
+                t.style.backgroundImage = `url('${p.image}')`;
+                t.style.backgroundSize = `${C * 100}% ${R * 100}%`;
+                t.style.backgroundPosition = `${(i % C) / (C - 1) * 100}% ${Math.floor(i / C) / (R - 1) * 100}%`;
+                t.dataset.piece = i;
+                board.appendChild(t); tiles.push(t);
+            }
+            const place = () => tiles.forEach((t, piece) => {
+                const s = slots.indexOf(piece);
+                t.style.left = (s % C) * 100 / C + '%';
+                t.style.top = Math.floor(s / C) * 100 / R + '%';
+            });
+            function shuffle() {
+                do {
+                    slots = [...Array(N).keys()];
+                    for (let i = N - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [slots[i], slots[j]] = [slots[j], slots[i]]; }
+                } while (slots.filter((v, i) => v === i).length > 1);
+                moves = 0; movesEl.textContent = '0'; solved = false; sel = null;
+                tiles.forEach(t => t.classList.remove('sel'));
+                board.classList.remove('solved'); win.classList.remove('on'); hint.style.display = '';
+                place();
+            }
+            function swap(a, b) { // a, b: números de pieza
+                if (a === b) return;
+                const sa = slots.indexOf(a), sb = slots.indexOf(b);
+                slots[sa] = b; slots[sb] = a;
+                moves++; movesEl.textContent = moves;
+                place();
+                [a, b].forEach(pc => { if (slots[pc] === pc) { const t = tiles[pc]; t.classList.remove('ok-flash'); void t.offsetWidth; t.classList.add('ok-flash'); } });
+                if (slots.every((v, i) => v === i)) {
+                    solved = true;
+                    setTimeout(() => {
+                        board.classList.add('solved'); hint.style.display = 'none'; win.classList.add('on');
+                        if (typeof confetti === 'function') confetti({ particleCount: 150, spread: 90, origin: { y: 0.6 } });
+                        setTimeout(() => win.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 300);
+                    }, 300);
+                }
+            }
+            // Tocar o arrastrar
+            let drag = null;
+            const onDown = e => {
+                const t = e.target.closest('.pz-tile');
+                if (!t || solved) return;
+                e.preventDefault();
+                const r = board.getBoundingClientRect();
+                drag = { t, x0: e.clientX, y0: e.clientY, moved: false, r };
+                try { board.setPointerCapture(e.pointerId); } catch (_) {}
+            };
+            const onMove = e => {
+                if (!drag) return;
+                const dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+                if (!drag.moved && Math.hypot(dx, dy) > 8) { drag.moved = true; drag.t.classList.add('drag'); if (sel !== null) { tiles[sel].classList.remove('sel'); sel = null; } }
+                if (drag.moved) drag.t.style.transform = `translate(${dx}px, ${dy}px)`;
+            };
+            const onUp = e => {
+                if (!drag) return;
+                const { t, moved, r } = drag; drag = null;
+                const piece = +t.dataset.piece;
+                if (moved) {
+                    t.classList.remove('drag'); t.style.transform = '';
+                    const cx = Math.floor((e.clientX - r.left) / (r.width / C)), cy = Math.floor((e.clientY - r.top) / (r.height / R));
+                    if (cx >= 0 && cx < C && cy >= 0 && cy < R) swap(piece, slots[cy * C + cx]);
+                    else place();
+                } else if (sel === null) { sel = piece; t.classList.add('sel'); }
+                else { tiles[sel].classList.remove('sel'); const a = sel; sel = null; swap(a, piece); }
+            };
+            board.addEventListener('pointerdown', onDown);
+            board.addEventListener('pointermove', onMove);
+            board.addEventListener('pointerup', onUp);
+            board.addEventListener('pointercancel', onUp);
+            const peekBtn = document.getElementById('pz-peek-btn');
+            const peekOn = e => { e.preventDefault(); board.classList.add('peeking'); };
+            const peekOff = () => board.classList.remove('peeking');
+            peekBtn.addEventListener('pointerdown', peekOn);
+            ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => peekBtn.addEventListener(ev, peekOff));
+            peekBtn.addEventListener('click', () => { board.classList.add('peeking'); setTimeout(peekOff, 1200); });
+            document.getElementById('pz-shuffle').addEventListener('click', shuffle);
+            pzCleanup = () => { drag = null; };
+            shuffle();
         }
 
         // ===== Reporte del Polo Norte =====
