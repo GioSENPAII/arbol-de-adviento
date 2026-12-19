@@ -383,6 +383,40 @@
         .scratch-ticket .st-note { margin-top: 4px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #15803d; font-weight: 700; }
         .scratch-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; transition: opacity .6s ease; }
         .scratch-canvas.done { opacity: 0; pointer-events: none; }
+        /* ===== Frasco de razones ===== */
+        .jr-stage { position: relative; height: min(500px, 128vw); border-radius: 1.25rem; overflow: hidden; cursor: pointer; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none;
+            background: radial-gradient(ellipse at 50% 100%, rgba(251,191,36,.25), transparent 60%), radial-gradient(circle at 20% 15%, rgba(244,114,182,.18), transparent 40%), linear-gradient(180deg, #1e1b4b, #312e81 70%, #4c1d95); }
+        .jr-jar { position: absolute; left: 50%; bottom: 6%; width: min(190px, 48vw); transform: translateX(-50%); }
+        .jr-jar.tap { animation: jr-tap .35s ease; }
+        @keyframes jr-tap { 0%,100% { transform: translateX(-50%) rotate(0); } 30% { transform: translateX(-50%) rotate(-5deg) scale(1.03); } 65% { transform: translateX(-50%) rotate(4deg); } }
+        .jr-lid { position: relative; z-index: 3; width: 78%; height: 26px; margin: 0 auto -4px; border-radius: 8px 8px 4px 4px; background: linear-gradient(180deg, #fde68a, #d97706 60%, #92400e); box-shadow: 0 3px 6px rgba(0,0,0,.35); transition: transform .6s cubic-bezier(.3,1.5,.5,1); }
+        .jr-lid::after { content: '🎀'; position: absolute; left: 50%; top: -20px; transform: translateX(-50%); font-size: 30px; }
+        .jr-jar.open .jr-lid { transform: translate(60%, -70px) rotate(35deg); }
+        .jr-glass { position: relative; z-index: 2; aspect-ratio: 5 / 6; border-radius: 22% 22% 26% 26% / 14% 14% 20% 20%; overflow: hidden;
+            background: linear-gradient(90deg, rgba(255,255,255,.22), rgba(255,255,255,.06) 30%, rgba(255,255,255,.04) 70%, rgba(255,255,255,.18)); border: 3px solid rgba(255,255,255,.55); box-shadow: inset 0 0 20px rgba(255,255,255,.15), 0 10px 30px rgba(0,0,0,.35); }
+        .jr-glass::before { content: ''; position: absolute; left: 12%; top: 8%; width: 10%; height: 70%; border-radius: 999px; background: rgba(255,255,255,.35); z-index: 3; }
+        .jr-label { position: absolute; z-index: 4; left: 50%; top: 22%; transform: translateX(-50%) rotate(-3deg); background: #fef3c7; color: #7c2d12; font-family: 'Dancing Script', cursive; font-weight: 700; font-size: clamp(15px, 4.4vw, 19px); padding: 3px 10px; border-radius: 6px; box-shadow: 0 2px 4px rgba(0,0,0,.25); white-space: nowrap; }
+        .jr-p { position: absolute; z-index: 1; width: 30%; height: 13%; border-radius: 4px; box-shadow: inset 0 -3px 0 rgba(0,0,0,.12), 0 2px 3px rgba(0,0,0,.2); transition: opacity .2s; }
+        .jr-p::after { content: ''; position: absolute; left: 50%; top: 10%; bottom: 10%; width: 1px; background: rgba(0,0,0,.15); }
+        .jr-p.gone { opacity: 0; }
+        .jr-fly { position: absolute; z-index: 6; border-radius: 4px; pointer-events: none; }
+        .jr-note { position: absolute; z-index: 5; left: 50%; top: 5%; width: min(86%, 340px); transform: translateX(-50%) scale(0); transform-origin: 50% 100%; opacity: 0; border-radius: 14px; padding: 18px 18px 16px; text-align: center; color: #3b1d0f; box-shadow: 0 14px 30px rgba(0,0,0,.4);
+            background-image: repeating-linear-gradient(180deg, transparent 0 27px, rgba(0,0,0,.06) 27px 28px); }
+        .jr-note.on { animation: jr-unfold .55s cubic-bezier(.3,1.4,.5,1) forwards; }
+        @keyframes jr-unfold { 0% { opacity: 1; transform: translateX(-50%) scale(.2, .05) rotate(-8deg); } 55% { transform: translateX(-50%) scale(1.04, .6) rotate(2deg); } 100% { opacity: 1; transform: translateX(-50%) scale(1) rotate(-1.5deg); } }
+        .jr-note .jr-n { font-size: 11px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; opacity: .6; }
+        .jr-note .jr-w { font-family: 'Playfair Display', serif; font-weight: 700; font-size: clamp(24px, 7vw, 30px); line-height: 1.1; margin: 4px 0 6px; }
+        .jr-note .jr-t { font-size: clamp(14px, 3.9vw, 16px); line-height: 1.45; }
+        .jr-final { position: absolute; z-index: 7; inset: 0; background: radial-gradient(circle at 50% 45%, rgba(76,29,149,.55), transparent 65%); display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; opacity: 0; transition: opacity .5s; }
+        .jr-final.on { opacity: 1; }
+        .jr-final b { font-family: 'Dancing Script', cursive; font-weight: 700; font-size: clamp(38px, 11.5vw, 60px); white-space: nowrap; color: #fff; text-shadow: 0 0 18px #f472b6, 0 0 40px #db2777; animation: jr-beat 1s ease-in-out infinite; }
+        .jr-final span { font-size: 48px; animation: jr-beat 1s ease-in-out infinite .15s; }
+        @keyframes jr-beat { 0%,100% { transform: scale(1); } 15% { transform: scale(1.12); } 30% { transform: scale(1); } 45% { transform: scale(1.08); } }
+        .jr-heart { position: absolute; z-index: 6; pointer-events: none; font-size: 22px; animation: jr-float 3s ease-out forwards; }
+        @keyframes jr-float { from { opacity: 1; transform: translate(0,0) scale(.5); } to { opacity: 0; transform: translate(var(--hx), -340px) scale(1.3) rotate(var(--hr)); } }
+        .jr-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-size: 13px; color: #c4b5fd; }
+        .jr-bottom button { font-size: 12.5px; padding: 5px 11px; border-radius: 999px; background: rgba(76,29,149,.6); color: #ede9fe; border: 1px solid rgba(196,181,253,.35); }
+        .jr-hint { position: absolute; z-index: 4; left: 0; right: 0; bottom: 1.5%; text-align: center; font-size: 12.5px; color: #e9d5ff; animation: sg-pulse 1.6s ease-in-out infinite; }
         /* ===== Rompecabezas ===== */
         .pz-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 13px; color: #cbd5e1; }
         .pz-top button { font-size: 12.5px; padding: 5px 11px; border-radius: 999px; background: rgba(51,65,85,.8); color: #e2e8f0; border: 1px solid rgba(148,163,184,.3); }
@@ -1436,6 +1470,10 @@
                 specialEl.innerHTML = buildButterflyHTML(dayInfo.butterfly || {});
                 specialEl.classList.remove('hidden');
                 requestAnimationFrame(() => requestAnimationFrame(startButterfly));
+            } else if (dayInfo.special === 'frasco') {
+                specialEl.innerHTML = buildJarHTML(dayInfo.jar || {});
+                specialEl.classList.remove('hidden');
+                startJar(dayInfo.jar || {});
             } else if (dayInfo.special === 'rompecabezas') {
                 specialEl.innerHTML = buildPuzzleHTML(dayInfo.puzzle || {});
                 specialEl.classList.remove('hidden');
@@ -1852,6 +1890,116 @@
         ========================================================================= */
         function escapeHTML(t) {
             return String(t || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+
+        // ===== Frasco de razones =====
+        const JR_COLORS = ['#fda4af', '#fcd34d', '#86efac', '#93c5fd', '#c4b5fd', '#f9a8d4', '#fdba74', '#5eead4', '#fde68a', '#a5b4fc'];
+        function buildJarHTML(j) {
+            const n = (j.reasons || []).length;
+            let papers = '';
+            for (let i = 0; i < n; i++) {
+                const row = Math.floor(i / 3), col = i % 3;
+                const left = 6 + col * 30 + (Math.random() * 6 - 3), bottom = 4 + row * 11 + Math.random() * 3;
+                papers += `<div class="jr-p" data-i="${i}" style="left:${left}%;bottom:${bottom}%;background:${JR_COLORS[i % JR_COLORS.length]};transform:rotate(${Math.random() * 50 - 25}deg)"></div>`;
+            }
+            return `<div class="jr-stage" id="jr-stage" role="button" aria-label="Sacar una razón del frasco">
+                    <div class="jr-note" id="jr-note"><div class="jr-n" id="jr-n"></div><div class="jr-w" id="jr-w"></div><div class="jr-t" id="jr-t"></div></div>
+                    <div class="jr-jar" id="jr-jar">
+                        <div class="jr-lid"></div>
+                        <div class="jr-glass">${papers}<div class="jr-label">${escapeHTML(j.label || 'Razones por las que te amo')}</div></div>
+                    </div>
+                    <div class="jr-final" id="jr-final"><b>${escapeHTML(j.finalText || 'TE AMOOOO')}</b><span>❤️</span></div>
+                    <div class="jr-hint" id="jr-hint">${escapeHTML(j.hint || 'Toca el frasco para sacar un papelito 🫙')}</div>
+                </div>
+                <div class="jr-bottom"><span id="jr-count">0 de ${n}</span><button id="jr-replay">↻ Empezar de nuevo</button></div>`;
+        }
+
+        function startJar(j) {
+            const stage = document.getElementById('jr-stage');
+            if (!stage) return;
+            const reasons = j.reasons || [];
+            const N = reasons.length;
+            const jar = document.getElementById('jr-jar');
+            const note = document.getElementById('jr-note');
+            const fin = document.getElementById('jr-final');
+            const hint = document.getElementById('jr-hint');
+            const count = document.getElementById('jr-count');
+            let idx = 0, busy = false;
+            const papers = [...stage.querySelectorAll('.jr-p')].sort((a, b) => parseFloat(b.style.bottom) - parseFloat(a.style.bottom));
+
+            function hearts(k) {
+                const r = stage.getBoundingClientRect();
+                for (let i = 0; i < k; i++) {
+                    const h = document.createElement('span');
+                    h.className = 'jr-heart';
+                    h.textContent = ['❤️', '💖', '💕', '💗', '✨'][i % 5];
+                    h.style.left = (r.width * (0.15 + Math.random() * 0.7)) + 'px';
+                    h.style.top = (r.height * (0.6 + Math.random() * 0.3)) + 'px';
+                    h.style.setProperty('--hx', (Math.random() * 120 - 60) + 'px');
+                    h.style.setProperty('--hr', (Math.random() * 60 - 30) + 'deg');
+                    h.style.animationDelay = (Math.random() * 0.8) + 's';
+                    stage.appendChild(h);
+                    setTimeout(() => h.remove(), 4000);
+                }
+            }
+
+            function draw() {
+                if (busy) return;
+                jar.classList.remove('tap'); void jar.offsetWidth; jar.classList.add('tap');
+                if (idx >= N) {
+                    if (fin.classList.contains('on')) { hearts(12); return; }
+                    busy = true;
+                    note.classList.remove('on'); note.style.opacity = '0';
+                    jar.classList.add('open'); hint.style.display = 'none';
+                    setTimeout(() => {
+                        fin.classList.add('on'); hearts(24);
+                        if (typeof confetti === 'function') confetti({ particleCount: 160, spread: 100, origin: { y: 0.55 }, colors: ['#f472b6', '#db2777', '#fda4af', '#fff', '#fcd34d'] });
+                        busy = false;
+                    }, 500);
+                    return;
+                }
+                busy = true;
+                const p = papers[idx];
+                const sr = stage.getBoundingClientRect(), pr = p.getBoundingClientRect();
+                const fly = document.createElement('div');
+                fly.className = 'jr-fly';
+                fly.style.cssText = `left:${pr.left - sr.left}px;top:${pr.top - sr.top}px;width:${pr.width}px;height:${pr.height}px;background:${p.style.background}`;
+                stage.appendChild(fly);
+                p.classList.add('gone');
+                note.classList.remove('on'); note.style.opacity = '0';
+                const dx = sr.width / 2 - (pr.left - sr.left) - pr.width / 2, dy = sr.height * 0.25 - (pr.top - sr.top);
+                const anim = fly.animate([
+                    { transform: 'translate(0,0) rotate(0)' },
+                    { transform: `translate(${dx * 0.4}px, ${dy * 0.5 - 60}px) rotate(200deg) scale(1.2)`, offset: 0.55 },
+                    { transform: `translate(${dx}px, ${dy}px) rotate(360deg) scale(1.6)` }
+                ], { duration: 650, easing: 'cubic-bezier(.3,.7,.4,1)' });
+                const show = () => {
+                    fly.remove();
+                    const r = reasons[idx];
+                    note.style.background = JR_COLORS[idx % JR_COLORS.length];
+                    note.style.opacity = '';
+                    document.getElementById('jr-n').textContent = `Razón ${idx + 1} de ${N}`;
+                    document.getElementById('jr-w').textContent = r.word || '';
+                    document.getElementById('jr-t').textContent = r.text || '';
+                    void note.offsetWidth; note.classList.add('on');
+                    idx++;
+                    count.textContent = `${idx} de ${N}`;
+                    hint.textContent = idx < N ? (j.hintNext || 'Toca para sacar otro papelito 💌') : (j.hintLast || 'Toca una vez más… 💖');
+                    busy = false;
+                };
+                anim.onfinish = show;
+                setTimeout(() => { if (busy && fly.isConnected) show(); }, 900);
+            }
+
+            stage.addEventListener('click', draw);
+            document.getElementById('jr-replay').addEventListener('click', () => {
+                idx = 0; busy = false;
+                papers.forEach(p => p.classList.remove('gone'));
+                note.classList.remove('on'); note.style.opacity = '0';
+                fin.classList.remove('on'); jar.classList.remove('open');
+                hint.style.display = ''; hint.textContent = j.hint || 'Toca el frasco para sacar un papelito 🫙';
+                count.textContent = `0 de ${N}`;
+            });
         }
 
         // ===== Rompecabezas =====

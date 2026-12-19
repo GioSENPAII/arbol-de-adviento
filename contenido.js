@@ -177,9 +177,25 @@ const DEFAULT_CONTENT = {
             linkText: ""
         },
         18: {
-            title: "Desayuno especial en cama 🥞",
-            message: "Cupón válido para despertar sin alarma y disfrutar un desayuno preparado con mucho cariño.",
+            title: "Un frasco lleno de razones 🫙💖",
+            message: "",
             image: "",
+            special: "frasco",
+            jar: {
+                label: "Razones por las que te amo",
+                hint: "Toca el frasco para sacar un papelito 🫙",
+                finalText: "TE AMOOOO",
+                reasons: [
+                    { word: "Inteligente 🧠", text: "Porque eres inteligentísima: me encanta cómo piensas, cómo resuelves todo y lo mucho que aprendo cada vez que platicamos." },
+                    { word: "Leal 🤝", text: "Porque eres leal: sé que contigo siempre tengo a alguien de mi lado, en las buenas y en las malas, pase lo que pase." },
+                    { word: "Resiliente 🌱", text: "Porque eres resiliente: aunque la vida se ponga difícil, siempre encuentras la forma de levantarte más fuerte. Eso me inspira muchísimo." },
+                    { word: "Amable 🌷", text: "Porque eres amable: tratas a todos con un corazón enorme, y el mundo se siente más bonito contigo en él." },
+                    { word: "Atenta 💌", text: "Porque eres atenta: te fijas en los detallitos, te acuerdas de lo que me importa y me haces sentir muy querido." },
+                    { word: "Guapa 😍", text: "Porque eres guapísima: cada vez que te veo sonreír se me olvida todo lo demás." },
+                    { word: "Tu mejor versión ✨", text: "Porque siempre buscas ser tu mejor versión: nunca te conformas, creces todos los días y es imposible no admirarte." },
+                    { word: "Empática 💞", text: "Porque eres empática: sabes ponerte en el lugar de los demás y entender lo que sienten, incluso cuando no lo dicen." }
+                ]
+            },
             link: "",
             linkText: ""
         },
