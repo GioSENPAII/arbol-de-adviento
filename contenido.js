@@ -206,8 +206,7 @@ const DEFAULT_CONTENT = {
             special: "galleta",
             cookie: {
                 kicker: "Tu fortuna navideña",
-                text: "Esta Navidad te esperan muchos besos, abrazos calientitos, un regalo muy padre… y alguien que te ama con todo su corazón. ❤️",
-                numbers: "Números de la suerte: 19 · 24 · 25",
+                text: "Feliz Navidad, Brendis. No importa si nos vemos en foto, en dibujo animado o en versión muñecos, mi lugar favorito siempre va a ser a tu lado. Gracias por hacer que cada día se sienta más cálido, por tus risas y por compartir esta época conmigo. Que estas fiestas te traigan tanta paz y felicidad como tú me das a mí. Te amo. ❤️",
                 hint: "Toca la galleta para romperla 🥠",
                 hints: ["¡Otra vez! 💪", "¡Un poquito más! 🥠"]
             },

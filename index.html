@@ -405,6 +405,8 @@
         @keyframes fc-unroll { 0% { opacity: 1; transform: translate(-50%, 120px) scaleX(.06) scaleY(.4); } 45% { transform: translate(-50%, 0) scaleX(.06) scaleY(1); } 100% { opacity: 1; transform: translate(-50%, 0) scaleX(1) rotate(-1deg); } }
         .fc-paper .fc-k { font-size: 10.5px; letter-spacing: .22em; text-transform: uppercase; font-weight: 800; color: #b91c1c; }
         .fc-paper .fc-t { font-family: 'Dancing Script', cursive; font-weight: 700; font-size: clamp(21px, 6vw, 26px); line-height: 1.25; margin: 6px 0 8px; }
+        .fc-paper .fc-t.long { font-size: clamp(16.5px, 4.6vw, 20px); line-height: 1.3; margin: 4px 0 2px; }
+        .fc-paper:has(.fc-t.long) { top: 4%; padding: 12px 14px 10px; }
         .fc-paper .fc-n { font-size: 11.5px; letter-spacing: .12em; color: #166534; font-weight: 700; }
         .fc-hint { position: absolute; z-index: 5; left: 0; right: 0; bottom: 3%; text-align: center; font-size: 12.5px; color: #fecaca; animation: sg-pulse 1.6s ease-in-out infinite; }
         .fc-again { display: block; margin: 10px auto 0; font-size: 13px; color: #fcd34d; opacity: 0; pointer-events: none; transition: opacity .5s; }
@@ -1945,7 +1947,7 @@
                         <path class="fc-crack fc-c1" d="M150 62 l-8 14 l9 8 l-7 13" stroke="#5c3310" stroke-width="2.5" fill="none" stroke-linecap="round"/>
                         <path class="fc-crack fc-c2" d="M144 97 l10 9 l-6 12 M151 84 l12 -6 l4 10" stroke="#5c3310" stroke-width="2.5" fill="none" stroke-linecap="round"/>
                     </svg>
-                    <div class="fc-paper"><div class="fc-k">${escapeHTML(f.kicker || 'Tu fortuna navideña')}</div><div class="fc-t">${escapeHTML(f.text || '')}</div>${f.numbers ? `<div class="fc-n">${escapeHTML(f.numbers)}</div>` : ''}</div>
+                    <div class="fc-paper"><div class="fc-k">${escapeHTML(f.kicker || 'Tu fortuna navideña')}</div><div class="fc-t${(f.text || '').length > 160 ? ' long' : ''}">${escapeHTML(f.text || '')}</div>${f.numbers ? `<div class="fc-n">${escapeHTML(f.numbers)}</div>` : ''}</div>
                     <div class="fc-hint" id="fc-hint">${escapeHTML(f.hint || 'Toca la galleta para romperla 🥠')}</div>
                 </div>
                 <button class="fc-again" id="fc-again">↻ Otra vez</button>`;
