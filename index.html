@@ -383,6 +383,32 @@
         .scratch-ticket .st-note { margin-top: 4px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #15803d; font-weight: 700; }
         .scratch-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; transition: opacity .6s ease; }
         .scratch-canvas.done { opacity: 0; pointer-events: none; }
+        /* ===== Galleta de la fortuna ===== */
+        .fc-stage { position: relative; height: min(430px, 112vw); border-radius: 1.25rem; overflow: hidden; cursor: pointer; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none;
+            background: radial-gradient(circle at 50% 60%, rgba(251,191,36,.22), transparent 55%), linear-gradient(180deg, #450a0a, #7f1d1d 60%, #991b1b); }
+        .fc-stage::before { content: ''; position: absolute; inset: 0; background: radial-gradient(2px 2px at 12% 20%, #fde68a, transparent), radial-gradient(2px 2px at 85% 15%, #fff, transparent), radial-gradient(1.5px 1.5px at 70% 35%, #fde68a, transparent), radial-gradient(2px 2px at 25% 70%, #fff, transparent), radial-gradient(1.5px 1.5px at 90% 75%, #fde68a, transparent), radial-gradient(1.5px 1.5px at 40% 12%, #fff, transparent); opacity: .8; }
+        .fc-plate { position: absolute; left: 50%; bottom: 12%; width: 76%; height: 16%; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(ellipse at 50% 40%, #fff 0 55%, #e5e7eb 56% 62%, #fff 63% 100%); box-shadow: 0 10px 20px rgba(0,0,0,.35); }
+        .fc-plate::after { content: ''; position: absolute; inset: 8% 6%; border-radius: 50%; border: 2px dashed rgba(220,38,38,.45); }
+        .fc-svg { position: absolute; left: 50%; bottom: 18%; width: min(280px, 72vw); transform: translateX(-50%); overflow: visible; }
+        .fc-svg.shake { animation: fc-shake .4s ease; }
+        @keyframes fc-shake { 0%,100% { transform: translateX(-50%) rotate(0); } 25% { transform: translateX(-50%) rotate(-6deg); } 50% { transform: translateX(calc(-50% + 4px)) rotate(5deg); } 75% { transform: translateX(-50%) rotate(-3deg); } }
+        .fc-half { transform-box: view-box; transform-origin: 150px 120px; transition: transform .7s cubic-bezier(.2,1.2,.4,1), opacity .7s; }
+        .fc-stage.broken .fc-l { transform: translate(-48px, 34px) rotate(-28deg) scale(.85); }
+        .fc-stage.broken .fc-r { transform: translate(48px, 34px) rotate(28deg) scale(.85); }
+        .fc-crack { opacity: 0; transition: opacity .2s; }
+        .fc-stage[data-hits="1"] .fc-c1, .fc-stage[data-hits="2"] .fc-c1, .fc-stage[data-hits="2"] .fc-c2 { opacity: 1; }
+        .fc-stage.broken .fc-crack { opacity: 0; }
+        .fc-crumb { position: absolute; z-index: 3; width: 7px; height: 7px; border-radius: 2px; background: #e0a14a; pointer-events: none; animation: fc-crumb .9s ease-out forwards; }
+        @keyframes fc-crumb { to { opacity: 0; transform: translate(var(--cx), var(--cy)) rotate(220deg); } }
+        .fc-paper { position: absolute; z-index: 4; left: 50%; top: 13%; width: min(88%, 340px); transform: translateX(-50%) scaleX(0); opacity: 0; background: #fffdf7; color: #3f2a14; border-radius: 4px; padding: 14px 16px 12px; text-align: center; box-shadow: 0 10px 24px rgba(0,0,0,.45); border-top: 3px solid #dc2626; border-bottom: 3px solid #16a34a; }
+        .fc-stage.broken .fc-paper { animation: fc-unroll .8s cubic-bezier(.3,1.3,.5,1) .45s forwards; }
+        @keyframes fc-unroll { 0% { opacity: 1; transform: translate(-50%, 120px) scaleX(.06) scaleY(.4); } 45% { transform: translate(-50%, 0) scaleX(.06) scaleY(1); } 100% { opacity: 1; transform: translate(-50%, 0) scaleX(1) rotate(-1deg); } }
+        .fc-paper .fc-k { font-size: 10.5px; letter-spacing: .22em; text-transform: uppercase; font-weight: 800; color: #b91c1c; }
+        .fc-paper .fc-t { font-family: 'Dancing Script', cursive; font-weight: 700; font-size: clamp(21px, 6vw, 26px); line-height: 1.25; margin: 6px 0 8px; }
+        .fc-paper .fc-n { font-size: 11.5px; letter-spacing: .12em; color: #166534; font-weight: 700; }
+        .fc-hint { position: absolute; z-index: 5; left: 0; right: 0; bottom: 3%; text-align: center; font-size: 12.5px; color: #fecaca; animation: sg-pulse 1.6s ease-in-out infinite; }
+        .fc-again { display: block; margin: 10px auto 0; font-size: 13px; color: #fcd34d; opacity: 0; pointer-events: none; transition: opacity .5s; }
+        .fc-again.on { opacity: 1; pointer-events: auto; }
         /* ===== Frasco de razones ===== */
         .jr-stage { position: relative; height: min(500px, 128vw); border-radius: 1.25rem; overflow: hidden; cursor: pointer; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none;
             background: radial-gradient(ellipse at 50% 100%, rgba(251,191,36,.25), transparent 60%), radial-gradient(circle at 20% 15%, rgba(244,114,182,.18), transparent 40%), linear-gradient(180deg, #1e1b4b, #312e81 70%, #4c1d95); }
@@ -1470,6 +1496,10 @@
                 specialEl.innerHTML = buildButterflyHTML(dayInfo.butterfly || {});
                 specialEl.classList.remove('hidden');
                 requestAnimationFrame(() => requestAnimationFrame(startButterfly));
+            } else if (dayInfo.special === 'galleta') {
+                specialEl.innerHTML = buildCookieHTML(dayInfo.cookie || {});
+                specialEl.classList.remove('hidden');
+                startCookie(dayInfo.cookie || {});
             } else if (dayInfo.special === 'frasco') {
                 specialEl.innerHTML = buildJarHTML(dayInfo.jar || {});
                 specialEl.classList.remove('hidden');
@@ -1890,6 +1920,70 @@
         ========================================================================= */
         function escapeHTML(t) {
             return String(t || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+
+        // ===== Galleta de la fortuna =====
+        function buildCookieHTML(f) {
+            const sprinkles = [[95,85,'#dc2626'],[120,70,'#16a34a'],[75,115,'#16a34a'],[105,130,'#dc2626'],[200,72,'#dc2626'],[228,100,'#16a34a'],[185,128,'#16a34a'],[215,140,'#dc2626'],[135,100,'#fff'],[170,95,'#fff']]
+                .map(([x, y, c], i) => `<rect x="${x}" y="${y}" width="9" height="3.5" rx="1.75" fill="${c}" transform="rotate(${(i * 47) % 180 - 90} ${x + 4} ${y + 2})"/>`);
+            const left = sprinkles.filter((_, i) => [0,1,2,3,8].includes(i)).join(''), right = sprinkles.filter((_, i) => [4,5,6,7,9].includes(i)).join('');
+            return `<div class="fc-stage" id="fc-stage" data-hits="0" role="button" aria-label="Romper la galleta">
+                    <div class="fc-plate"></div>
+                    <svg class="fc-svg" id="fc-svg" viewBox="0 0 300 190" aria-hidden="true">
+                        <defs><linearGradient id="fcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbd38d"/><stop offset=".55" stop-color="#e9a54b"/><stop offset="1" stop-color="#c47a26"/></linearGradient></defs>
+                        <g class="fc-half fc-l">
+                            <path d="M150 58 C112 36 48 52 36 112 C30 146 66 172 108 154 C126 146 141 132 150 120 Z" fill="url(#fcg)" stroke="#a8641c" stroke-width="2"/>
+                            <path d="M58 120 C70 104 96 98 124 110" stroke="#c47a26" stroke-width="3" fill="none" opacity=".6"/>
+                            ${left}
+                        </g>
+                        <g class="fc-half fc-r">
+                            <path d="M150 58 C188 36 252 52 264 112 C270 146 234 172 192 154 C174 146 159 132 150 120 Z" fill="url(#fcg)" stroke="#a8641c" stroke-width="2"/>
+                            <path d="M242 120 C230 104 204 98 176 110" stroke="#c47a26" stroke-width="3" fill="none" opacity=".6"/>
+                            ${right}
+                        </g>
+                        <path d="M150 60 Q141 92 150 120" stroke="#a8641c" stroke-width="3" fill="none"/>
+                        <path class="fc-crack fc-c1" d="M150 62 l-8 14 l9 8 l-7 13" stroke="#5c3310" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                        <path class="fc-crack fc-c2" d="M144 97 l10 9 l-6 12 M151 84 l12 -6 l4 10" stroke="#5c3310" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                    </svg>
+                    <div class="fc-paper"><div class="fc-k">${escapeHTML(f.kicker || 'Tu fortuna navideña')}</div><div class="fc-t">${escapeHTML(f.text || '')}</div>${f.numbers ? `<div class="fc-n">${escapeHTML(f.numbers)}</div>` : ''}</div>
+                    <div class="fc-hint" id="fc-hint">${escapeHTML(f.hint || 'Toca la galleta para romperla 🥠')}</div>
+                </div>
+                <button class="fc-again" id="fc-again">↻ Otra vez</button>`;
+        }
+
+        function startCookie(f) {
+            const stage = document.getElementById('fc-stage');
+            if (!stage) return;
+            const svg = document.getElementById('fc-svg'), hint = document.getElementById('fc-hint'), again = document.getElementById('fc-again');
+            let hits = 0;
+            const hints = f.hints || ['¡Otra vez! 💪', '¡Un poquito más! 🥠'];
+            stage.addEventListener('click', () => {
+                if (hits >= 3) return;
+                hits++;
+                svg.classList.remove('shake'); void svg.getBoundingClientRect(); svg.classList.add('shake');
+                if (hits < 3) { stage.dataset.hits = hits; hint.textContent = hints[hits - 1]; return; }
+                stage.dataset.hits = 3;
+                stage.classList.add('broken');
+                hint.style.display = 'none';
+                const r = stage.getBoundingClientRect(), sr = svg.getBoundingClientRect();
+                for (let i = 0; i < 16; i++) {
+                    const c = document.createElement('i');
+                    c.className = 'fc-crumb';
+                    c.style.left = (sr.left - r.left + sr.width / 2) + 'px';
+                    c.style.top = (sr.top - r.top + sr.height * 0.5) + 'px';
+                    c.style.setProperty('--cx', (Math.random() * 200 - 100) + 'px');
+                    c.style.setProperty('--cy', (Math.random() * 120 - 20) + 'px');
+                    stage.appendChild(c);
+                    setTimeout(() => c.remove(), 1000);
+                }
+                setTimeout(() => { if (typeof confetti === 'function') confetti({ particleCount: 90, spread: 70, origin: { y: 0.5 }, colors: ['#dc2626', '#16a34a', '#fcd34d', '#fff'] }); }, 900);
+                setTimeout(() => again.classList.add('on'), 1600);
+            });
+            again.addEventListener('click', () => {
+                hits = 0; stage.dataset.hits = 0; stage.classList.remove('broken');
+                hint.style.display = ''; hint.textContent = f.hint || 'Toca la galleta para romperla 🥠';
+                again.classList.remove('on');
+            });
         }
 
         // ===== Frasco de razones =====

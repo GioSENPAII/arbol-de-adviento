@@ -200,9 +200,17 @@ const DEFAULT_CONTENT = {
             linkText: ""
         },
         19: {
-            title: "Un libro o historia para el invierno 📖",
-            message: "No hay nada como el frío de diciembre acompañado de una buena historia. Hoy te comparto una lectura especial.",
+            title: "Una galleta de la fortuna navideña 🥠🎄",
+            message: "",
             image: "",
+            special: "galleta",
+            cookie: {
+                kicker: "Tu fortuna navideña",
+                text: "Esta Navidad te esperan muchos besos, abrazos calientitos, un regalo muy padre… y alguien que te ama con todo su corazón. ❤️",
+                numbers: "Números de la suerte: 19 · 24 · 25",
+                hint: "Toca la galleta para romperla 🥠",
+                hints: ["¡Otra vez! 💪", "¡Un poquito más! 🥠"]
+            },
             link: "",
             linkText: ""
         },
