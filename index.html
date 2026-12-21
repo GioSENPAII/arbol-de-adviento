@@ -383,6 +383,26 @@
         .scratch-ticket .st-note { margin-top: 4px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #15803d; font-weight: 700; }
         .scratch-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; transition: opacity .6s ease; }
         .scratch-canvas.done { opacity: 0; pointer-events: none; }
+        /* ===== Botón de 100 toques ===== */
+        .bt-stage { position: relative; border-radius: 1.25rem; overflow: hidden; padding: 22px 14px 18px; text-align: center; user-select: none; -webkit-user-select: none;
+            background: radial-gradient(circle at 50% 45%, rgba(236,72,153,.25), transparent 60%), linear-gradient(180deg, #1e1b4b, #4c1d95); }
+        .bt-msg { min-height: 1.5em; font-family: 'Playfair Display', serif; font-weight: 700; font-size: clamp(18px, 5.4vw, 23px); color: #fde68a; }
+        .bt-msg.pop { animation: dog-bpop2 .35s ease; }
+        @keyframes dog-bpop2 { 50% { transform: scale(1.12); } }
+        .bt-ring { position: relative; width: min(250px, 66vw); aspect-ratio: 1; margin: 14px auto 10px; }
+        .bt-ring svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+        .bt-ring circle { fill: none; stroke-width: 10; }
+        .bt-btn { position: absolute; inset: 14%; border-radius: 50%; border: 0; color: #fff; font-weight: 900; font-size: clamp(36px, 11vw, 52px); line-height: 1; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+            background: radial-gradient(circle at 35% 30%, #fb7185, #e11d48 55%, #9f1239); box-shadow: 0 10px 0 #881337, 0 18px 30px rgba(0,0,0,.45), inset 0 4px 10px rgba(255,255,255,.35); transition: transform .06s, box-shadow .06s; }
+        .bt-btn small { display: block; font-size: 13px; font-weight: 700; letter-spacing: .12em; opacity: .9; margin-top: 4px; }
+        .bt-btn:active, .bt-btn.press { transform: translateY(8px); box-shadow: 0 2px 0 #881337, 0 8px 16px rgba(0,0,0,.45), inset 0 4px 10px rgba(255,255,255,.35); }
+        .bt-btn.done { background: radial-gradient(circle at 35% 30%, #86efac, #16a34a 55%, #14532d); box-shadow: 0 10px 0 #14532d, 0 18px 30px rgba(0,0,0,.45); }
+        .bt-btn.done small { display: none; }
+        .bt-plus { position: absolute; z-index: 5; pointer-events: none; font-weight: 900; color: #fde68a; font-size: 18px; animation: bt-plus .7s ease-out forwards; }
+        @keyframes bt-plus { to { opacity: 0; transform: translate(var(--px), -70px) scale(1.3); } }
+        .bt-sub { font-size: 12.5px; color: #c4b5fd; }
+        .bt-go { display: none; margin: 12px auto 0; padding: 10px 20px; border-radius: 999px; font-weight: 800; color: #fff; background: linear-gradient(90deg, #ec4899, #f59e0b); box-shadow: 0 6px 14px rgba(236,72,153,.4); }
+        .bt-go.on { display: inline-block; animation: cp-in .6s cubic-bezier(.2,1.3,.4,1) both; }
         /* ===== Galleta de la fortuna ===== */
         .fc-stage { position: relative; height: min(430px, 112vw); border-radius: 1.25rem; overflow: hidden; cursor: pointer; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none;
             background: radial-gradient(circle at 50% 60%, rgba(251,191,36,.22), transparent 55%), linear-gradient(180deg, #450a0a, #7f1d1d 60%, #991b1b); }
@@ -1489,7 +1509,7 @@
             }
 
             // Contenido especial animado
-            stopButterfly(); stopSnowGlobe(); stopReport(); stopPuzzle();
+            stopButterfly(); stopSnowGlobe(); stopReport(); stopPuzzle(); stopButton();
             const specialEl = document.getElementById('modal-special');
             if (dayInfo.special === 'flores') {
                 specialEl.innerHTML = buildFlowersHTML();
@@ -1498,6 +1518,10 @@
                 specialEl.innerHTML = buildButterflyHTML(dayInfo.butterfly || {});
                 specialEl.classList.remove('hidden');
                 requestAnimationFrame(() => requestAnimationFrame(startButterfly));
+            } else if (dayInfo.special === 'boton') {
+                specialEl.innerHTML = buildButtonHTML(dayInfo.button || {});
+                specialEl.classList.remove('hidden');
+                startButton(dayInfo.button || {}, dayNum);
             } else if (dayInfo.special === 'galleta') {
                 specialEl.innerHTML = buildCookieHTML(dayInfo.cookie || {});
                 specialEl.classList.remove('hidden');
@@ -1559,7 +1583,7 @@
         }
 
         function closeDayModal() {
-            stopButterfly(); stopSnowGlobe(); stopReport(); stopPuzzle();
+            stopButterfly(); stopSnowGlobe(); stopReport(); stopPuzzle(); stopButton();
             const modal = document.getElementById('day-modal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
@@ -1922,6 +1946,69 @@
         ========================================================================= */
         function escapeHTML(t) {
             return String(t || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+
+        // ===== Botón de 100 toques =====
+        let btTimer = null;
+        function buildButtonHTML(b) {
+            const goal = b.goal || 100;
+            return `<div class="bt-stage" id="bt-stage">
+                    <div class="bt-msg" id="bt-msg">${escapeHTML(b.start || '¡Presiona el botón!')}</div>
+                    <div class="bt-ring">
+                        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" stroke="rgba(255,255,255,.15)"/><circle id="bt-arc" cx="50" cy="50" r="45" stroke="url(#btg)" stroke-linecap="round" stroke-dasharray="282.7" stroke-dashoffset="282.7" style="transition:stroke-dashoffset .15s"/>
+                        <defs><linearGradient id="btg"><stop offset="0" stop-color="#f472b6"/><stop offset="1" stop-color="#fbbf24"/></linearGradient></defs></svg>
+                        <button class="bt-btn" id="bt-btn" type="button"><span id="bt-n">0</span><small>de ${goal}</small></button>
+                    </div>
+                    <div class="bt-sub" id="bt-sub">${escapeHTML(b.hint || 'Hay una sorpresa esperándote al llegar a ' + goal + ' 👀')}</div>
+                    <a class="bt-go" id="bt-go" href="${escapeHTML(b.link || '#')}" target="_blank" rel="noopener">${escapeHTML(b.goText || 'Abrir mi sorpresa 🎁')}</a>
+                </div>`;
+        }
+
+        function stopButton() { if (btTimer) { clearTimeout(btTimer); btTimer = null; } }
+
+        function startButton(b, dayNum) {
+            stopButton();
+            const btn = document.getElementById('bt-btn');
+            if (!btn) return;
+            const goal = b.goal || 100, key = 'advent_tree_2026_btn_' + dayNum;
+            const nEl = document.getElementById('bt-n'), arc = document.getElementById('bt-arc'), msg = document.getElementById('bt-msg'), go = document.getElementById('bt-go'), sub = document.getElementById('bt-sub'), stage = document.getElementById('bt-stage');
+            const milestones = b.milestones || { 1: '¡Eso! Sigue 👆', 10: '¡Vas muy bien! ✨', 25: '¡Un cuarto! 💪', 40: '¿Cansada? Nooo 😜', 50: '¡La mitad! 🔥', 65: '¡Tú puedes! 🙌', 75: '¡Ya casi! 🚀', 90: '¡No te rindas! 💖', 99: 'Uno más… 👀' };
+            let n = Math.min(goal, +(localStorage.getItem(key) || 0));
+            const render = () => {
+                nEl.textContent = n;
+                arc.style.strokeDashoffset = 282.7 * (1 - n / goal);
+            };
+            const finish = (auto) => {
+                btn.classList.add('done'); btn.disabled = true;
+                nEl.textContent = '🎁';
+                msg.textContent = b.end || '¡Lo lograste! 🎉';
+                sub.textContent = b.endHint || 'Abriendo tu sorpresa…';
+                go.classList.add('on');
+                if (auto) {
+                    if (typeof confetti === 'function') confetti({ particleCount: 160, spread: 100, origin: { y: 0.55 } });
+                    btTimer = setTimeout(() => { window.location.href = b.link; }, b.delay || 2200);
+                }
+            };
+            render();
+            if (n >= goal) { finish(false); sub.textContent = b.doneHint || '¡Ya lo completaste! Toca abajo para volver a verla.'; return; }
+            if (n > 0) msg.textContent = b.resume || '¡Sigue donde te quedaste! 💪';
+            btn.addEventListener('click', (e) => {
+                if (n >= goal) return;
+                n++;
+                try { localStorage.setItem(key, n); } catch (_) {}
+                render();
+                btn.classList.add('press'); setTimeout(() => btn.classList.remove('press'), 70);
+                if (navigator.vibrate) navigator.vibrate(8);
+                const r = stage.getBoundingClientRect(), br = btn.getBoundingClientRect();
+                const p = document.createElement('span');
+                p.className = 'bt-plus'; p.textContent = '+1';
+                p.style.left = (br.left - r.left + br.width / 2 - 12 + (Math.random() - .5) * br.width * .5) + 'px';
+                p.style.top = (br.top - r.top + br.height * .25) + 'px';
+                p.style.setProperty('--px', ((Math.random() - .5) * 60) + 'px');
+                stage.appendChild(p); setTimeout(() => p.remove(), 750);
+                if (milestones[n]) { msg.textContent = milestones[n]; msg.classList.remove('pop'); void msg.offsetWidth; msg.classList.add('pop'); }
+                if (n >= goal) finish(true);
+            });
         }
 
         // ===== Galleta de la fortuna =====

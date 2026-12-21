@@ -214,9 +214,19 @@ const DEFAULT_CONTENT = {
             linkText: ""
         },
         20: {
-            title: "Cena sorpresa de pre-Navidad 🍝",
-            message: "Tú no cocinas hoy. Prepara tu mejor sonrisa porque tenemos una cita especial.",
+            title: "Un botón muy misterioso 🔴👀",
+            message: "",
             image: "",
+            special: "boton",
+            button: {
+                goal: 100,
+                link: "https://vt.tiktok.com/ZSGGHcP4U/",
+                start: "¡Presiona el botón 100 veces!",
+                hint: "Hay una sorpresa esperándote al llegar a 100 👀",
+                end: "¡Lo lograste! 🎉",
+                endHint: "Abriendo tu sorpresa…",
+                goText: "Abrir mi sorpresa 🎁"
+            },
             link: "",
             linkText: ""
         },
