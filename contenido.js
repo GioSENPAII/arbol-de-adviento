@@ -231,9 +231,21 @@ const DEFAULT_CONTENT = {
             linkText: ""
         },
         21: {
-            title: "Solsticio de Invierno ❄️",
-            message: "Hoy es la noche más larga del año, y a partir de mañana regresa poco a poco la luz. ¡Feliz inicio de invierno!",
+            title: "El cielo de hace un año 🌌✨",
+            message: "",
             image: "",
+            special: "constelacion",
+            sky: {
+                replayText: "↻ Ver otra vez",
+                steps: [
+                    {"action": "intro", "kicker": "Hace un año…", "title": "El cielo de aquella noche", "text": "La noche en que te dije lo que sentía, dos constelaciones eran las protagonistas del cielo. Toca \"Siguiente\" para descubrirlas. 🌌", "button": "Mostrar el cielo ✨"},
+                    {"action": "pegaso", "kicker": "Constelación 1", "title": "Pegaso, el caballo alado 🐴✨", "text": "Su forma más famosa es el \"Gran Cuadrado de Pegaso\": cuatro estrellas que forman un cuadro casi perfecto y que en diciembre brillan altas en el cielo de la noche."},
+                    {"action": "andromeda", "kicker": "Constelación 2", "title": "Andrómeda, la princesa 👑", "text": "En el mito griego, Andrómeda era una princesa encadenada a una roca frente al mar, hasta que llegó Perseo a salvarla; en muchas versiones, volando sobre Pegaso. Por eso en el cielo siempre aparecen juntas."},
+                    {"action": "alpheratz", "kicker": "El dato más bonito 💛", "title": "Comparten una estrella", "text": "La estrella que ves brillando en dorado se llama Alpheratz. Es al mismo tiempo la esquina del cuadrado de Pegaso y la cabeza de Andrómeda: durante siglos los astrónomos la contaron en las dos constelaciones. Literalmente, Pegaso y Andrómeda están unidas por un mismo punto de luz."},
+                    {"action": "galaxia", "kicker": "Y hay más…", "title": "La galaxia de Andrómeda 🌀", "text": "Dentro de Andrómeda hay una galaxia entera, lo más lejano que se puede ver a simple vista: su luz viaja 2.5 millones de años para llegar a tus ojos. Y lo más increíble: se está acercando a nuestra galaxia, y algún día las dos se van a fundir en una sola."},
+                    {"action": "final", "kicker": "Para ti", "title": "", "text": "Como Pegaso y Andrómeda, tú y yo compartimos una estrella. Hace un año el cielo fue testigo de lo que siento por ti, y desde entonces mi universo y el tuyo se volvieron uno solo. Te amo, Brendis. 💫❤️"}
+                ]
+            },
             link: "",
             linkText: ""
         },
