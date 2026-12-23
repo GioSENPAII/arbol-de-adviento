@@ -383,6 +383,21 @@
         .scratch-ticket .st-note { margin-top: 4px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #15803d; font-weight: 700; }
         .scratch-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; transition: opacity .6s ease; }
         .scratch-canvas.done { opacity: 0; pointer-events: none; }
+        /* ===== Aurora boreal ===== */
+        .au-sky { position: relative; border-radius: 1.25rem; overflow: hidden; aspect-ratio: 4 / 5; max-height: 62vh; width: 100%; margin: 0 auto; cursor: pointer; -webkit-tap-highlight-color: transparent;
+            background: radial-gradient(1.5px 1.5px at 10% 12%, #fff, transparent), radial-gradient(1px 1px at 25% 30%, #fff, transparent), radial-gradient(1.5px 1.5px at 42% 8%, #fff, transparent), radial-gradient(1px 1px at 58% 22%, #fff, transparent), radial-gradient(1.5px 1.5px at 72% 10%, #fff, transparent), radial-gradient(1px 1px at 88% 28%, #fff, transparent), radial-gradient(1px 1px at 15% 48%, #fff, transparent), radial-gradient(1px 1px at 80% 45%, #fff, transparent), radial-gradient(1px 1px at 35% 55%, #fff, transparent), radial-gradient(1.5px 1.5px at 93% 60%, #fff, transparent),
+                linear-gradient(180deg, #020617 0%, #041228 45%, #0b2a3a 80%, #123a45 100%); }
+        .au-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+        .au-land { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 30%; }
+        .au-fox { position: absolute; bottom: 7%; left: -12%; font-size: 26px; animation: au-fox 16s linear infinite; filter: drop-shadow(0 0 6px rgba(255,200,120,.6)); }
+        @keyframes au-fox { 0% { left: -12%; } 100% { left: 112%; } }
+        .au-fox::after { content: ''; position: absolute; right: 100%; top: 50%; width: 60px; height: 2px; background: linear-gradient(90deg, transparent, rgba(255,220,150,.8)); }
+        .au-card { margin-top: 12px; min-height: 118px; border-radius: 1rem; padding: 14px 16px; text-align: center; background: rgba(6,40,45,.55); border: 1px solid rgba(110,231,183,.25); cursor: pointer; }
+        .au-card .au-t { font-size: clamp(14px, 4vw, 16px); color: #d1fae5; line-height: 1.55; }
+        .au-card .au-t.final { font-family: 'Dancing Script', cursive; font-weight: 700; font-size: clamp(22px, 6.4vw, 27px); color: #a7f3d0; line-height: 1.3; text-shadow: 0 0 12px rgba(52,211,153,.5); }
+        .au-card .au-t.fade { animation: cs-fade .8s ease; }
+        .au-hint { margin-top: 8px; text-align: center; font-size: 12px; color: #6ee7b7; opacity: .8; }
+        .au-dots { display: flex; justify-content: center; gap: 5px; margin-top: 8px; } .au-dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(110,231,183,.25); } .au-dots i.on { background: #6ee7b7; }
         /* ===== Constelación ===== */
         .cs-sky { position: relative; border-radius: 1.25rem; overflow: hidden; aspect-ratio: 6 / 5; background: radial-gradient(ellipse 70% 40% at 30% 35%, rgba(147,112,219,.18), transparent 70%), radial-gradient(ellipse at 50% 120%, #1e3a8a 0%, #0b1026 55%, #03040f 100%); }
         .cs-bg { position: absolute; inset: 0; }
@@ -1545,7 +1560,7 @@
             }
 
             // Contenido especial animado
-            stopButterfly(); stopSnowGlobe(); stopReport(); stopPuzzle(); stopButton();
+            stopButterfly(); stopSnowGlobe(); stopReport(); stopPuzzle(); stopButton(); stopAurora();
             const specialEl = document.getElementById('modal-special');
             if (dayInfo.special === 'flores') {
                 specialEl.innerHTML = buildFlowersHTML();
@@ -1554,6 +1569,10 @@
                 specialEl.innerHTML = buildButterflyHTML(dayInfo.butterfly || {});
                 specialEl.classList.remove('hidden');
                 requestAnimationFrame(() => requestAnimationFrame(startButterfly));
+            } else if (dayInfo.special === 'aurora') {
+                specialEl.innerHTML = buildAuroraHTML(dayInfo.aurora || {});
+                specialEl.classList.remove('hidden');
+                requestAnimationFrame(() => requestAnimationFrame(() => startAurora(dayInfo.aurora || {})));
             } else if (dayInfo.special === 'constelacion') {
                 specialEl.innerHTML = buildConstellationHTML(dayInfo.sky || {});
                 specialEl.classList.remove('hidden');
@@ -1623,7 +1642,7 @@
         }
 
         function closeDayModal() {
-            stopButterfly(); stopSnowGlobe(); stopReport(); stopPuzzle(); stopButton();
+            stopButterfly(); stopSnowGlobe(); stopReport(); stopPuzzle(); stopButton(); stopAurora();
             const modal = document.getElementById('day-modal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
@@ -1986,6 +2005,98 @@
         ========================================================================= */
         function escapeHTML(t) {
             return String(t || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+
+        // ===== Aurora boreal =====
+        let auRAF = null, auTimer = null;
+        function stopAurora() { if (auRAF) cancelAnimationFrame(auRAF); auRAF = null; if (auTimer) clearTimeout(auTimer); auTimer = null; }
+        function buildAuroraHTML(a) {
+            const trees = [];
+            for (let i = 0; i < 16; i++) {
+                const x = i * 26 + (i % 3) * 5 - 10, h = 40 + ((i * 37) % 30);
+                trees.push(`<path d="M${x} 120 L${x + 12} ${120 - h} L${x + 24} 120 Z" fill="#031016"/>`);
+            }
+            return `<div class="au-sky" id="au-sky" role="button" aria-label="Hacer bailar la aurora">
+                    <canvas class="au-canvas" id="au-canvas"></canvas>
+                    <svg class="au-land" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
+                        ${trees.join('')}
+                        <path d="M0 105 Q100 88 200 100 T400 96 V120 H0 Z" fill="#dbeafe"/>
+                        <path d="M0 105 Q100 88 200 100 T400 96" stroke="#a7f3d0" stroke-width="1.5" fill="none" opacity=".5"/>
+                    </svg>
+                    <div class="au-fox">🦊</div>
+                </div>
+                <div class="au-card" id="au-card"><div class="au-t" id="au-t"></div></div>
+                <div class="au-dots" id="au-dots"></div>
+                <div class="au-hint">${escapeHTML(a.hint || 'Toca el cielo para que la aurora baile ✨')}</div>`;
+        }
+
+        function startAurora(a) {
+            stopAurora();
+            const canvas = document.getElementById('au-canvas');
+            if (!canvas) return;
+            const sky = document.getElementById('au-sky');
+            const rect = canvas.getBoundingClientRect();
+            const dpr = Math.min(2, window.devicePixelRatio || 1);
+            const W = rect.width, H = rect.height;
+            canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+            const ctx = canvas.getContext('2d');
+            ctx.scale(dpr, dpr);
+            const bands = [
+                { hue: 145, y: 0.42, amp: 0.07, f1: 2.1, f2: 5.3, s1: 0.35, s2: 0.22, h: 0.32, a: 0.55 },
+                { hue: 170, y: 0.34, amp: 0.06, f1: 1.6, f2: 4.1, s1: -0.28, s2: 0.3, h: 0.26, a: 0.4 },
+                { hue: 290, y: 0.26, amp: 0.05, f1: 2.7, f2: 3.3, s1: 0.2, s2: -0.25, h: 0.2, a: 0.28 }
+            ].map(b => {
+                const g = document.createElement('canvas'); g.width = 1; g.height = 256;
+                const c = g.getContext('2d'), gr = c.createLinearGradient(0, 0, 0, 256);
+                gr.addColorStop(0, `hsla(${b.hue + 40},90%,65%,0)`);
+                gr.addColorStop(0.55, `hsla(${b.hue + 20},90%,60%,.35)`);
+                gr.addColorStop(0.9, `hsla(${b.hue},95%,62%,1)`);
+                gr.addColorStop(1, `hsla(${b.hue},95%,70%,0)`);
+                c.fillStyle = gr; c.fillRect(0, 0, 1, 256);
+                return { ...b, img: g };
+            });
+            let boost = 0;
+            const t0 = performance.now();
+            const step = 3;
+            function frame(now) {
+                const t = (now - t0) / 1000;
+                ctx.clearRect(0, 0, W, H);
+                ctx.globalCompositeOperation = 'lighter';
+                for (const b of bands) {
+                    for (let x = 0; x < W; x += step) {
+                        const u = x / W;
+                        const y = H * (b.y + Math.sin(u * b.f1 * Math.PI + t * b.s1) * b.amp + Math.sin(u * b.f2 * Math.PI - t * b.s2) * b.amp * 0.5);
+                        const flick = 0.65 + 0.35 * Math.sin(u * 23 + t * 1.7) * Math.sin(u * 7 - t * 0.9);
+                        const h = H * b.h * (0.7 + 0.3 * Math.sin(u * 9 + t * 0.6)) * (1 + boost * 0.35);
+                        ctx.globalAlpha = Math.max(0, Math.min(1, b.a * flick * (1 + boost)));
+                        ctx.drawImage(b.img, x, y - h, step + 1, h);
+                    }
+                }
+                ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+                boost *= 0.985;
+                auRAF = requestAnimationFrame(frame);
+            }
+            auRAF = requestAnimationFrame(frame);
+            sky.addEventListener('click', () => { boost = Math.min(1.6, boost + 0.9); });
+
+            // Textos
+            const lines = a.lines || [];
+            const tEl = document.getElementById('au-t'), card = document.getElementById('au-card'), dots = document.getElementById('au-dots');
+            dots.innerHTML = lines.map(() => '<i></i>').join('');
+            let i = -1;
+            function nextLine() {
+                if (auTimer) clearTimeout(auTimer);
+                if (i >= lines.length - 1) return;
+                i++;
+                tEl.className = 'au-t' + (i === lines.length - 1 ? ' final' : '');
+                void tEl.offsetWidth; tEl.classList.add('fade');
+                tEl.textContent = lines[i];
+                [...dots.children].forEach((d, k) => d.classList.toggle('on', k <= i));
+                if (i === lines.length - 1) { boost = 1.6; if (typeof confetti === 'function') confetti({ particleCount: 70, spread: 80, origin: { y: 0.4 }, colors: ['#6ee7b7', '#a7f3d0', '#c4b5fd', '#fff'] }); }
+                else auTimer = setTimeout(nextLine, a.interval || 6500);
+            }
+            card.addEventListener('click', nextLine);
+            auTimer = setTimeout(nextLine, 600);
         }
 
         // ===== Constelación (Pegaso y Andrómeda) =====

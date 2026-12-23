@@ -250,9 +250,19 @@ const DEFAULT_CONTENT = {
             linkText: ""
         },
         22: {
-            title: "Casi listos para Nochebuena 🎁",
-            message: "Solo dos días más. Recuerda que el mejor regalo debajo del árbol siempre será el tiempo que compartimos juntos.",
+            title: "Una aurora boreal para ti 🌌💚",
+            message: "",
             image: "",
+            special: "aurora",
+            aurora: {
+                hint: "Toca el cielo para que la aurora baile ✨ · toca el texto para avanzar",
+                lines: [
+                    "Las auroras boreales aparecen cuando partículas que vienen del Sol chocan con el cielo de la Tierra y lo hacen brillar. Es literalmente el Sol y la Tierra encontrándose. ☀️🌍",
+                    "En Finlandia les dicen \"revontulet\", que significa \"fuegos del zorro\": cuentan que un zorro mágico corre por la nieve y, con su cola, lanza chispas que se quedan bailando en el cielo. 🦊✨",
+                    "Todavía no he visto una de verdad… y la verdad no quiero verla con nadie más. Algún día quiero que estemos los dos bajo una aurora, abrazados y con frío. 💚",
+                    "Mientras llega ese día, aquí te dejo la nuestra. Ya casi es Navidad, mi amor. Te amo, Brendis. 💚💜"
+                ]
+            },
             link: "",
             linkText: ""
         },
