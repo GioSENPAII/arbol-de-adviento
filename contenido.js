@@ -267,9 +267,30 @@ const DEFAULT_CONTENT = {
             linkText: ""
         },
         23: {
-            title: "La víspera de la víspera 🌟",
-            message: "Todo está casi listo. Respira profundo, disfruta el aroma a pino y canela, y prepárate para mañana.",
+            title: "Nuestro 2026 Wrapped 🎧✨",
+            message: "",
             image: "",
+            special: "wrapped",
+            wrapped: {
+                introKicker: "Brendis, esto es…",
+                introTitle: "Nuestro 2026 Wrapped",
+                introText: "Un año entero contigo, resumido en unas cuantas pantallas. Toca para avanzar 👉",
+                days: 365,
+                daysText: "Y cada uno de ellos valió la pena. ❤️",
+                song: "Coming Up Roses",
+                artist: "Harry Styles",
+                songText: "Cada vez que suena, pienso en ti. 🌹",
+                place: "Sky Garden",
+                placeCity: "Londres 🇬🇧",
+                placeText: "Un jardín en el cielo… así se siente estar contigo: como andar en las nubes. ☁️🌿",
+                loveErr: "ERROR: número demasiado grande 😅",
+                minText: "O sea… todos los minutos del año. 🫠",
+                pers: "La Imparable 💪✨",
+                persText: "Inteligente, resiliente y siempre buscando ser su mejor versión. Este año no hubo quién te detuviera.",
+                topKicker: "Top 1 persona de mi año",
+                name: "Brendis",
+                topText: "Gracias por hacer de 2026 mi mejor año. Mañana es Nochebuena… 🎄 Te amo. ❤️"
+            },
             link: "",
             linkText: ""
         },
