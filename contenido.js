@@ -274,9 +274,10 @@ const DEFAULT_CONTENT = {
             wrapped: {
                 introKicker: "Brendis, esto es…",
                 introTitle: "Nuestro 2026 Wrapped",
-                introText: "Un año entero contigo, resumido en unas cuantas pantallas. Toca para avanzar 👉",
-                days: 365,
-                daysText: "Y cada uno de ellos valió la pena. ❤️",
+                introText: "Lo mejor de mi año, resumido en unas cuantas pantallas. Toca para avanzar 👉",
+                daysKicker: "Llevamos de novios",
+                since: "2026-11-17",
+                daysText: "Desde el 17 de noviembre de 2026… y cada uno de ellos ha valido la pena. ❤️",
                 song: "Coming Up Roses",
                 artist: "Harry Styles",
                 songText: "Cada vez que suena, pienso en ti. 🌹",
