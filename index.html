@@ -389,6 +389,9 @@
         .tree-star.fin-star svg { animation: fin-star 1.4s ease-out both; filter: drop-shadow(0 0 12px #fde68a) drop-shadow(0 0 30px #f59e0b); }
         .tree-star.fin-star .star-rays { inset: -160%; transition: inset 1s ease-out; }
         @keyframes fin-star { 0% { transform: scale(1); } 35% { transform: scale(1.9) rotate(18deg); } 100% { transform: scale(1.25); } }
+        .fin-rain { position: fixed; inset: 0; z-index: 35; pointer-events: none; overflow: hidden; }
+        .fin-msg { position: absolute; top: 0; white-space: nowrap; font-family: 'Dancing Script', cursive; font-weight: 700; padding: 4px 12px; border-radius: 999px; background: rgba(15,23,42,.45); border: 1px solid rgba(253,230,138,.35); text-shadow: 0 0 10px currentColor; animation: fin-fall var(--d) linear forwards; }
+        @keyframes fin-fall { 0% { transform: translate(0, -12vh) rotate(var(--r)); opacity: 0; } 10% { opacity: 1; } 50% { transform: translate(var(--x), 50vh) rotate(calc(var(--r) * -1)); } 88% { opacity: 1; } 100% { transform: translate(0, 108vh) rotate(var(--r)); opacity: 0; } }
         .gb { display: flex; flex-direction: column; align-items: center; }
         .gb-hint { font-family: 'Dancing Script', cursive; font-weight: 700; font-size: clamp(22px, 6.5vw, 28px); color: #fde68a; margin-bottom: 6px; animation: gb-breathe 1.8s ease-in-out infinite; }
         @keyframes gb-breathe { 50% { opacity: .55; transform: translateY(-3px); } }
@@ -2112,6 +2115,29 @@
             // de abajo hacia arriba: 24 → 4
             orns.forEach((o, i) => T(() => o.classList.add('fin-lit'), 600 + i * 120));
             const tStar = 600 + orns.length * 120 + 250;
+            // Lluvia de mensajes bonitos alrededor del árbol
+            const msgs = ((appData.days[24] || {}).gift || {}).rain || ['Te amo ❤️'];
+            const rain = document.createElement('div'); rain.className = 'fin-rain'; document.body.appendChild(rain);
+            const colors = ['#fde68a', '#fbcfe8', '#ffffff', '#fca5a5', '#bbf7d0'];
+            let mi = 0, side = 0;
+            const drop = () => {
+                const m = document.createElement('span'); m.className = 'fin-msg';
+                m.textContent = msgs[mi++ % msgs.length];
+                side = 1 - side; // alterna izquierda / derecha del árbol
+                m.style.color = colors[Math.floor(Math.random() * colors.length)];
+                const small = innerWidth < 500;
+                m.style.fontSize = ((small ? 15 : 18) + Math.random() * (small ? 6 : 9)).toFixed(0) + 'px';
+                m.style.setProperty('--d', (5 + Math.random() * 2.5).toFixed(2) + 's');
+                m.style.setProperty('--r', (Math.random() * 12 - 6).toFixed(1) + 'deg');
+                m.style.setProperty('--x', (Math.random() * 30 - 15).toFixed(0) + 'px');
+                m.addEventListener('animationend', () => m.remove());
+                rain.appendChild(m);
+                const w = m.offsetWidth, W = innerWidth;
+                const cx = side ? W * (0.08 + Math.random() * 0.27) : W * (0.65 + Math.random() * 0.27);
+                m.style.left = Math.max(8, Math.min(W - w - 8, cx - w / 2)) + 'px';
+            };
+            for (let t = 300; t < tStar + 2400; t += 330) T(drop, t);
+            setTimeout(() => rain.remove(), tStar + 2400 + 8000);
             T(() => {
                 if (star) star.classList.add('fin-star');
                 if (typeof confetti === 'function') {

@@ -306,7 +306,13 @@ const DEFAULT_CONTENT = {
                 title: "Feliz Navidad, Brendis",
                 text: "21 noches, 21 esferas… y todas querían decirte lo mismo: que eres lo más bonito que me ha pasado.\n\nGracias por este año, por tus risas, por tu paciencia y por dejarme quererte todos los días. No sé qué traiga 2027, pero sé que lo quiero vivir contigo.\n\nEsta es la última esfera del árbol, pero no el último detalle: lo mejor todavía está por venir.",
                 sign: "Te amo con todo mi corazón ❤️",
-                gift: ""
+                gift: "",
+                rain: [
+                    "Te amo ❤️", "Eres mi lugar favorito", "Mi persona favorita ✨", "Gracias por existir",
+                    "Contigo todo es mejor", "La Imparable 💪", "Coming up roses 🌹", "Mi jardín en el cielo ☁️",
+                    "Feliz Navidad, Brendis 🎄", "Mi mejor año", "Siempre tú", "Eres mi hogar 🏡",
+                    "Tú y yo 💫", "Mi Andrómeda ⭐", "Te elegiría mil veces", "Lo mejor está por venir"
+                ]
             },
             link: "",
             linkText: ""
