@@ -383,6 +383,36 @@
         .scratch-ticket .st-note { margin-top: 4px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #15803d; font-weight: 700; }
         .scratch-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; transition: opacity .6s ease; }
         .scratch-canvas.done { opacity: 0; pointer-events: none; }
+        /* ===== Final: árbol encendido + caja de regalo ===== */
+        .ornament.fin-lit { animation: fin-pop .6s cubic-bezier(.3,1.7,.5,1) both !important; box-shadow: 0 0 calc(var(--s)*.35) rgba(253,224,71,.95), 0 0 calc(var(--s)*.9) rgba(251,191,36,.55) !important; filter: brightness(1.35) saturate(1.2); }
+        @keyframes fin-pop { 0% { transform: scale(1); } 45% { transform: scale(1.32); } 100% { transform: scale(1.08); } }
+        .tree-star.fin-star svg { animation: fin-star 1.4s ease-out both; filter: drop-shadow(0 0 12px #fde68a) drop-shadow(0 0 30px #f59e0b); }
+        .tree-star.fin-star .star-rays { inset: -160%; transition: inset 1s ease-out; }
+        @keyframes fin-star { 0% { transform: scale(1); } 35% { transform: scale(1.9) rotate(18deg); } 100% { transform: scale(1.25); } }
+        .gb { display: flex; flex-direction: column; align-items: center; }
+        .gb-hint { font-family: 'Dancing Script', cursive; font-weight: 700; font-size: clamp(22px, 6.5vw, 28px); color: #fde68a; margin-bottom: 6px; animation: gb-breathe 1.8s ease-in-out infinite; }
+        @keyframes gb-breathe { 50% { opacity: .55; transform: translateY(-3px); } }
+        .gb-stage { position: relative; width: min(230px, 62vw); aspect-ratio: 1 / 1.05; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: opacity .5s, transform .5s; }
+        .gb-stage.wiggle { animation: gb-wiggle 1.6s ease-in-out infinite; }
+        @keyframes gb-wiggle { 0%, 70%, 100% { transform: rotate(0); } 76% { transform: rotate(-5deg); } 84% { transform: rotate(5deg); } 92% { transform: rotate(-3deg); } }
+        .gb-body { position: absolute; left: 8%; right: 8%; bottom: 0; height: 62%; border-radius: 6px 6px 10px 10px; background: linear-gradient(90deg, transparent 43%, #fbbf24 43% 57%, transparent 57%), linear-gradient(160deg, #dc2626, #991b1b); box-shadow: inset 0 -10px 20px rgba(0,0,0,.25), 0 14px 30px rgba(0,0,0,.45); }
+        .gb-glow { position: absolute; left: 12%; right: 12%; bottom: 55%; height: 40%; background: radial-gradient(ellipse at 50% 100%, rgba(253,230,138,.95), transparent 70%); opacity: 0; transition: opacity .4s; pointer-events: none; }
+        .gb-lid { position: absolute; left: 3%; right: 3%; top: 26%; height: 17%; border-radius: 6px; background: linear-gradient(90deg, transparent 42%, #fcd34d 42% 58%, transparent 58%), linear-gradient(180deg, #ef4444, #b91c1c); box-shadow: 0 6px 12px rgba(0,0,0,.3); transform-origin: 20% 100%; z-index: 2; }
+        .gb-bow { position: absolute; left: 50%; bottom: 55%; transform: translateX(-50%); font-size: min(84px, 23vw); line-height: 1; filter: drop-shadow(0 4px 6px rgba(0,0,0,.35)); }
+        .gb-stage.open { animation: none; }
+        .gb-stage.open .gb-lid { animation: gb-lid 1s cubic-bezier(.3,.6,.4,1) forwards; }
+        .gb-stage.open .gb-glow { opacity: 1; }
+        @keyframes gb-lid { 0% { transform: translateY(0); } 30% { transform: translateY(-30px) rotate(-8deg); } 100% { transform: translate(-140%, -120%) rotate(-70deg); opacity: 0; } }
+        .gb-stage.done { opacity: 0; transform: scale(.7) translateY(30px); pointer-events: none; }
+        .gb-card { display: none; width: 100%; max-width: 420px; margin: 0 auto; padding: 26px 22px 22px; border-radius: 16px; text-align: center; background: linear-gradient(180deg, #fffaf0, #fdf2dc); color: #44260f; box-shadow: 0 0 0 2px #fbbf24 inset, 0 0 40px rgba(251,191,36,.45); }
+        .gb-card.show { display: block; animation: gb-card .9s cubic-bezier(.25,1.4,.5,1) both; }
+        @keyframes gb-card { from { opacity: 0; transform: translateY(70px) scale(.4); } to { opacity: 1; transform: none; } }
+        .gb-card .k { font-size: 11px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: #b45309; }
+        .gb-card h4 { font-family: 'Dancing Script', cursive; font-weight: 700; font-size: clamp(32px, 9.5vw, 42px); line-height: 1.05; color: #b91c1c; margin: 6px 0 12px; }
+        .gb-card p { white-space: pre-line; font-size: clamp(14px, 3.9vw, 16px); line-height: 1.6; }
+        .gb-card .sig { font-family: 'Dancing Script', cursive; font-weight: 700; font-size: clamp(24px, 7vw, 30px); color: #b91c1c; margin-top: 14px; white-space: pre-line; line-height: 1.15; }
+        .gb-card .gift { margin-top: 14px; padding: 10px 12px; border-radius: 12px; background: #fee2e2; color: #991b1b; font-weight: 700; font-size: 14.5px; }
+        .gb-replay { margin-top: 16px; padding: 8px 16px; border-radius: 999px; background: #b91c1c; color: #fff; font-weight: 700; font-size: 13px; }
         /* ===== Wrapped ===== */
         .wr { position: relative; aspect-ratio: 9 / 15; max-height: 66vh; margin: 0 auto; border-radius: 1.25rem; overflow: hidden; user-select: none; -webkit-user-select: none; cursor: pointer; -webkit-tap-highlight-color: transparent; background: #000; }
         .wr-bars { position: absolute; z-index: 10; top: 10px; left: 10px; right: 10px; display: flex; gap: 4px; }
@@ -1497,6 +1527,7 @@
                         ${innerBadge}
                     `;
 
+                    btn.dataset.day = dayNum;
                     btn.onclick = () => handleOrnamentClick(dayNum);
                     rowEl.appendChild(btn);
                 });
@@ -1574,6 +1605,7 @@
                 renderTree();
             }
 
+            if ((appData.days[dayNum] || {}).special === 'regalo') { runTreeFinale(() => openDayModal(dayNum)); return; }
             openDayModal(dayNum);
         }
 
@@ -1612,7 +1644,7 @@
             }
 
             // Contenido especial animado
-            stopButterfly(); stopSnowGlobe(); stopReport(); stopPuzzle(); stopButton(); stopAurora(); stopWrapped();
+            stopButterfly(); stopSnowGlobe(); stopReport(); stopPuzzle(); stopButton(); stopAurora(); stopWrapped(); stopFinal();
             const specialEl = document.getElementById('modal-special');
             if (dayInfo.special === 'flores') {
                 specialEl.innerHTML = buildFlowersHTML();
@@ -1621,6 +1653,10 @@
                 specialEl.innerHTML = buildButterflyHTML(dayInfo.butterfly || {});
                 specialEl.classList.remove('hidden');
                 requestAnimationFrame(() => requestAnimationFrame(startButterfly));
+            } else if (dayInfo.special === 'regalo') {
+                specialEl.innerHTML = buildGiftHTML(dayInfo.gift || {});
+                specialEl.classList.remove('hidden');
+                startGift(dayInfo.gift || {}, dayNum);
             } else if (dayInfo.special === 'wrapped') {
                 specialEl.innerHTML = buildWrappedHTML(dayInfo.wrapped || {});
                 specialEl.classList.remove('hidden');
@@ -1698,7 +1734,7 @@
         }
 
         function closeDayModal() {
-            stopButterfly(); stopSnowGlobe(); stopReport(); stopPuzzle(); stopButton(); stopAurora(); stopWrapped();
+            stopButterfly(); stopSnowGlobe(); stopReport(); stopPuzzle(); stopButton(); stopAurora(); stopWrapped(); stopFinal();
             const modal = document.getElementById('day-modal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
@@ -2061,6 +2097,80 @@
         ========================================================================= */
         function escapeHTML(t) {
             return String(t || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+
+        // ===== Final: árbol encendido + caja de regalo =====
+        let finRunning = false, finTimers = [];
+        function stopFinal() { finTimers.forEach(clearTimeout); finTimers = []; }
+        function runTreeFinale(done) {
+            if (finRunning) return;
+            finRunning = true;
+            const T = (fn, ms) => finTimers.push(setTimeout(fn, ms));
+            const star = document.querySelector('.tree-star');
+            if (star) star.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            const orns = [...document.querySelectorAll('.ornament[data-day]')].sort((a, b) => b.dataset.day - a.dataset.day);
+            // de abajo hacia arriba: 24 → 4
+            orns.forEach((o, i) => T(() => o.classList.add('fin-lit'), 600 + i * 120));
+            const tStar = 600 + orns.length * 120 + 250;
+            T(() => {
+                if (star) star.classList.add('fin-star');
+                if (typeof confetti === 'function') {
+                    const r = star ? star.getBoundingClientRect() : { left: innerWidth / 2, top: 80, width: 0, height: 0 };
+                    const origin = { x: (r.left + r.width / 2) / innerWidth, y: (r.top + r.height / 2) / innerHeight };
+                    const gold = ['#fde68a', '#fbbf24', '#f59e0b', '#fff'];
+                    confetti({ particleCount: 120, spread: 360, startVelocity: 32, ticks: 140, origin, colors: gold, scalar: .9 });
+                    T(() => confetti({ particleCount: 80, angle: 60, spread: 70, origin: { x: 0, y: .8 }, colors: ['#ef4444', '#22c55e', '#fde68a'] }), 400);
+                    T(() => confetti({ particleCount: 80, angle: 120, spread: 70, origin: { x: 1, y: .8 }, colors: ['#ef4444', '#22c55e', '#fde68a'] }), 650);
+                }
+            }, tStar);
+            T(() => {
+                finRunning = false;
+                document.querySelectorAll('.fin-lit').forEach(o => o.classList.remove('fin-lit'));
+                if (star) star.classList.remove('fin-star');
+                done && done();
+            }, tStar + 2200);
+        }
+        function buildGiftHTML(g) {
+            return `<div class="gb">
+                <div class="gb-hint">${escapeHTML(g.hint || 'Toca el regalo 🎀')}</div>
+                <div class="gb-stage wiggle" id="gb-stage" role="button" aria-label="Abrir regalo">
+                    <div class="gb-glow"></div>
+                    <div class="gb-lid"><div class="gb-bow">🎀</div></div>
+                    <div class="gb-body"></div>
+                </div>
+                <div class="gb-card" id="gb-card">
+                    <div class="k">${escapeHTML(g.kicker || '')}</div>
+                    <h4>${escapeHTML(g.title || '')}</h4>
+                    <p>${escapeHTML(g.text || '')}</p>
+                    <div class="sig">${escapeHTML(g.sign || '')}</div>
+                    ${g.gift ? `<div class="gift">${escapeHTML(g.gift)}</div>` : ''}
+                    <button type="button" class="gb-replay" id="gb-replay">✨ Volver a encender el árbol</button>
+                </div>
+            </div>`;
+        }
+        function startGift(g, dayNum) {
+            const stage = document.getElementById('gb-stage'), card = document.getElementById('gb-card');
+            const hint = stage.previousElementSibling;
+            let opened = false;
+            stage.addEventListener('click', () => {
+                if (opened) return; opened = true;
+                stage.classList.remove('wiggle'); stage.classList.add('open');
+                hint.style.visibility = 'hidden';
+                finTimers.push(setTimeout(() => {
+                    if (typeof confetti === 'function') confetti({ particleCount: 150, spread: 110, origin: { y: .55 }, colors: ['#ef4444', '#fbbf24', '#fde68a', '#22c55e', '#fff'] });
+                }, 350));
+                finTimers.push(setTimeout(() => {
+                    stage.classList.add('done');
+                }, 1000));
+                finTimers.push(setTimeout(() => {
+                    stage.style.display = 'none'; hint.style.display = 'none';
+                    card.classList.add('show');
+                }, 1450));
+            });
+            document.getElementById('gb-replay').addEventListener('click', () => {
+                closeDayModal();
+                runTreeFinale(() => openDayModal(dayNum));
+            });
         }
 
         // ===== Wrapped =====
